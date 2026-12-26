@@ -2,6 +2,15 @@
 
 Due checklist sullo stesso sito, con un selettore **Silksong | Hollow Knight** in alto. Ogni gioco ha schede, slot, filtri e percentuale propri; i progressi di entrambi finiscono nello stesso salvataggio su GitHub.
 
+## Silksong · Mar degli Afflitti (Sea of Sorrow)
+
+L'espansione gratuita dell'11 dicembre 2026 è integrata nelle schede di Silksong: obiettivo SEEK: Strength of the Sea, Emblema del Navigante (e la sua evoluzione), 5 strumenti, 6 scontri con i boss, 9 desideri, 3 Memory Locket, nuove reliquie, chiavi ed esche, 6 mappe, viaggi in mare (Barcaiola, Agonauta), 28 voci del diario, 4 achievement e la nuova scheda **Adescati** con i 60 Reelbug da pescare.
+
+- Completamento fino al **107%** (+7%: i 5 strumenti e le due forme dell'Emblema del Navigante).
+- In **Opzioni** c'è il filtro per contenuto: *Tutto*, *Gioco base*, *Mar degli Afflitti*. Si combina con il filtro per atto; le voci dell'espansione hanno il tag azzurro "Mar degli Afflitti".
+- Nei dati le voci dell'espansione hanno il flag `sos`.
+- Nomi italiani ufficiali dalla wiki; i nomi dei singoli Adescati e degli achievement sono traduzioni redazionali.
+
 ## Hollow Knight
 
 Storia e finali, equipaggiamento, magie e arti dell'aculeo, 45 amuleti e tacche, aculei e Pale Ore, Mask Shard, Vessel Fragment, boss (base, Grimm, Godmaster), Colosseo e Pantheon, 46 larve, Stag Station, Whispering Root e Lifeblood Cocoon, mappe, reliquie e chiavi, Hunter's Journal e achievement.

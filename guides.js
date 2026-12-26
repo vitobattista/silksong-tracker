@@ -479,3 +479,57 @@ window.SS_GUIDE = {
 /* la stessa guida vale per le tre varianti del Silkshot */
 window.SS_GUIDE["tools-silkshot-twelfth-architect"] = window.SS_GUIDE["tools-silkshot-forge-daughter"];
 window.SS_GUIDE["tools-silkshot-original"] = window.SS_GUIDE["tools-silkshot-forge-daughter"];
+
+/* --- Mar degli Afflitti (Sea of Sorrow), riassunto dalle pagine di hollowknight.wiki (dicembre 2026) --- */
+Object.assign(window.SS_GUIDE,{
+"story-seek-strength-of-the-sea":{
+  pre:"Disponibile da metà dell'Atto 2. Se nell'Atto 3 non hai ancora trovato l'ingresso, compare il wish The Forgotten Sea sulla Wishwall di Bellhart.",
+  steps:[
+    "Vai all'estremità destra del Pale Lake (Putrified Ducts), dove c'è un Craftmetal: rompi la parete est.",
+    "Segui il passaggio fino alla Chapel of the Seafarer e prova a legare il cadavere: Hornet viene portata a Pharloom Bay.",
+    "A Pharloom Bay compra le mappe da Squill e usa il traghetto di Boatbug per raggiungere le prime isole.",
+    "Risolvi gli indizi dei solcamari: quattro rintocchi da far suonare sulle isole (due sopra l'isola verso terra, tre accanto al guscio più alto, uno nel nido di spine, l'ultimo sul bordo dove il sale batte la riva).",
+    "Entra nello Scourer's Fort, recupera il guscio rubato e lega il cadavere in cima al forte: ottieni il Seafarer Crest."
+  ],
+  tip:"Uscendo da Pharloom Bay si apre una scorciatoia a senso unico verso l'accampamento di Shakra a Bilewater."
+},
+"travel-seaswimmer":{
+  pre:"Serve aver raggiunto Gamorga con il traghetto (wish Bugs Adrift: la Lightning Bulb per Boatbug).",
+  steps:[
+    "A Gamorga gira le tre valvole sparse sull'isola collegate al laboratorio superiore.",
+    "Nel laboratorio superiore prendi la Researcher's Key e apri la botola al centro del fondo dell'isola.",
+    "Nel laboratorio inferiore leggi la tavoletta: il pavimento cede e affronti Plasmalax.",
+    "Dopo la vittoria ottieni il Seaswimmer: viaggio gratuito verso tutte le isole dell'Undersea e i Drowned Depths."
+  ],
+  tip:"Dopo il Seaswimmer Boatbug sparisce: la ritrovi nella prigione dello Scourer's Fort (serve la Brig Key)."
+},
+"wishes-sea-of-sorrow":{
+  pre:"Wishwall di Pharloom Bay oppure Meego nello Scourer's Fort.",
+  steps:[
+    "Sconfiggi Captain Blueblood la prima volta a Pharloom Bay (servono Seaswimmer e Seafarer Crest).",
+    "Scendi nei Drowned Depths e segui la scia che parte dal piedistallo vuoto nella nave affondata a nord-est.",
+    "Sconfiggi Dreadclaw e prendi la Lodestone, che indica la rotta per Hatchery Rock.",
+    "In cima a Hatchery Rock sconfiggi di nuovo Captain Blueblood e lascia che Hornet lo leghi: il Seafarer Crest si evolve."
+  ],
+  tip:"Dopo questo scontro, a Sharpshoal Reef compare la Brig Key per liberare Boatbug."
+},
+"wishes-reeler-s-rite":{
+  pre:"Saltservant Scratch, a Saltbreak Manor (la villa si scopre seguendo i cannocchiali: Twin Isles → Sharpshoal Reef → Scourer's Fort; serve una Simple Key).",
+  steps:[
+    "Scratch ti dà la Linecaster, l'esca base e la rete (fino a 99 Reelbug).",
+    "Pesca 12 Reelbug diversi e consegnali a Scratch: ricevi un Memory Locket.",
+    "Continua: dopo circa 22 specie ricevi la Lava Lure, che permette di pescare nella lava di tutta Lungitela.",
+    "A 36 specie Scratch ti dà la Bedchamber Key: nella camera da letto della villa c'è la Lifeblood Lure.",
+    "Con tutte le 60 specie ricevi il Reeler's Memento (achievement Angler)."
+  ],
+  tip:"38 delle 60 specie vivono nelle pozze d'acqua e di lava del gioco base: guarda la scheda Reelbug per sapere dove."
+},
+"bosses-plasmidia":{
+  pre:"Serve la Lifeblood Lure (camera da letto di Saltbreak Manor, Bedchamber Key a 36 Reelbug).",
+  steps:[
+    "Scendi fino al fondo dei Drowned Depths, alla pozza più bassa.",
+    "Usa la Linecaster con la Lifeblood Lure nell'acqua: Plasmidia si rivela.",
+    "Sconfiggila per ottenere la Deep Pearl (achievement Daughter of the Depths)."
+  ]
+}
+});

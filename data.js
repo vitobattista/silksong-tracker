@@ -1,7 +1,8 @@
 /* Hollow Knight: Silksong — database checklist
    Fonte: hollowknight.wiki (dati raccolti a novembre 2026, patch 1.0.3xxxx).
    Formato per riga:  Nome | Dove / come ottenerlo | Atto | flag
-   flag: pct = vale 1% del completamento · pct:gruppo = varianti che valgono 1% in tutto
+   flag: pct = vale 1% del completamento · sos = contenuto dell'espansione Sea of Sorrow (Mar degli Afflitti)
+   · pct:gruppo = varianti che valgono 1% in tutto
          ss = solo Steel Soul · ex:gruppo = mutuamente esclusivi
    Le righe "## Titolo" aprono un sottogruppo. */
 
@@ -37,6 +38,8 @@ Ending: Snared Silk | Sconfiggi Grand Mother Silk intrappolandola con la Soul Sn
 Ending: Twisted Child | Sconfiggi Grand Mother Silk mentre sei maledetta (Cursed Crest) | 2
 Ending: Sister of the Void | Sconfiggi Lost Lace e libera Pharloom | 3
 Ending: Passing of the Age | Esaudisci il wish dell'Herald e finisci il gioco | 3
+## Mar degli Afflitti
+SEEK: Strength of the Sea | Dalla parete est del Pale Lake si arriva a Pharloom Bay. Segui gli indizi dei solcamari (quattro rintocchi) fino allo Scourer's Fort, recupera il guscio rubato e ottieni il Seafarer Crest | 2 | sos
 `},
 
 { id:"abilities", name:"Abilità", icon:"wing", desc:"Ancestral Arts, mantelli, melodie e poteri.", text:`
@@ -74,7 +77,7 @@ Rune Rage | Sconfiggi First Sinner (The Slab) | 2 | pct
 Pale Nails | Bind del braccio di Grand Mother Silk, The Cradle | 3 | pct
 `},
 
-{ id:"crests", name:"Emblemi", icon:"crest", desc:"Sei Crest contano per il 100%.", text:`
+{ id:"crests", name:"Emblemi", icon:"crest", desc:"Sei Crest contano per il 100%, altri due per il Mar degli Afflitti.", text:`
 Hunter Crest | Equipaggiamento iniziale | 1
 Reaper Crest | Chapel of the Reaper, Greymoor | 1 | pct
 Wanderer Crest | Chapel of the Wanderer, Bone Bottom (gauntlet di pellegrini) | 1 | pct
@@ -88,9 +91,12 @@ Hunter Crest (Evolved) | Incontra Eva | 1
 Vesticrest: slot giallo | Sblocca 12 slot con i Memory Locket | 2
 Vesticrest: slot blu | Sblocca 20 slot | 2
 Hunter Crest (Fully Evolved) | Sblocca 27 slot | 2
+## Mar degli Afflitti
+Seafarer Crest | Lega il cadavere in cima allo Scourer's Fort (SEEK: Strength of the Sea) | 2 | pct sos
+Seafarer Crest (Evolved) | Sconfiggi Captain Blueblood a Hatchery Rock e legalo (wish Sea of Sorrow) | 2 | pct sos
 `},
 
-{ id:"tools", name:"Strumenti", icon:"pin", desc:"51 strumenti, 1% ciascuno. Le varianti contano una volta.", text:`
+{ id:"tools", name:"Strumenti", icon:"pin", desc:"56 strumenti (5 del Mar degli Afflitti), 1% ciascuno. Le varianti contano una volta.", text:`
 ## Strumenti rossi
 Straight Pin | The Marrow, nella cella di Grindle | 1 | pct
 Threefold Pin | Craw Lake (Greymoor), stanzetta in alto a destra nella grotta | 1 | pct
@@ -114,6 +120,8 @@ Flintslate | Deep Docks, oltre la porta della Simple Key | 1 | pct
 Flea Brew | Flea Caravan, dopo il wish The Lost Fleas | 1 | pct
 Plasmium Phial | Wish Alchemist's Assistant (Wormways) | 1 | pct
 Snare Setter | Stanza segreta nel Weavenest Atla; serve per Silk and Soul (non conta per la %) | 2
+Saltpillo | Scourer's Fort | 2 | pct sos
+Linecaster | Saltservant Scratch (Saltbreak Manor), all'inizio del wish Reeler's Rite: è la canna per pescare | 2 | pct sos
 ## Strumenti blu
 Druid's Eye | Wish Berry Picking (Moss Druid) | 1 | pct:druid
 Druid's Eyes | Porta altre 4 Mossberry al Moss Druid dopo Berry Picking | 1 | pct:druid
@@ -138,6 +146,8 @@ Longclaw | Wish Broodfeast (Atto 2) o Runtfeast (Atto 3) | 2 | pct
 Wispfire Lantern | Sconfiggi Father of the Flame (Wisp Thicket) | 2 | pct
 Egg of Flealia | Fleamaster Mooshka, dopo aver trovato tutte le 30 pulci | 2 | pct
 Pin Badge | Wish Fatal Resolve (Pinstress) | 3 | pct
+Salt Satchel | Ricompensa del wish Retrieve Squib Jigs | 2 | pct sos
+Deep Pearl | Sconfiggi Plasmidia in fondo ai Drowned Depths | 2 | pct sos
 ## Strumenti gialli
 Compass | Shakra a 70 | 1 | pct
 Shard Pendant | The Marrow | 1 | pct
@@ -152,6 +162,7 @@ Ascendant's Grip | Jubilana a 350 | 2 | pct
 Spider Strings | Jubilana a 320, dopo The Lost Merchant | 2 | pct
 Silkspeed Anklets | Weavenest Cindril, Far Fields | 2 | pct
 Thief's Mark | Grindle a 350 | 3 | pct
+Trextant | Squill (Pharloom Bay) a 350 | 2 | pct sos
 ## Strumenti speciali
 Needle Phial | Consegnato durante Alchemist's Assistant e Advanced Alchemy (non conta) | 1
 `},
@@ -227,7 +238,7 @@ Spool Fragment 17 | Memorium ovest, dal quarto piano (Faydown Cloak + Clawline) 
 Spool Fragment 18 | Grindle a 680 (Faydown Cloak + Cling Grip) | 3
 `},
 
-{ id:"lockets", name:"Medaglioni del ricordo", icon:"locket", desc:"20 medaglioni per espandere i Crest.", text:`
+{ id:"lockets", name:"Medaglioni del ricordo", icon:"locket", desc:"23 medaglioni per espandere i Crest (3 del Mar degli Afflitti).", text:`
 Memory Locket 1 | Hunter's March, sotto la Chapel of the Beast | 1
 Memory Locket 2 | Mort a 150 (Atti 1–2) oppure Grindle a 250 (Atto 3) | 1
 Memory Locket 3 | Greymoor, a ovest della Bellway | 1
@@ -248,6 +259,9 @@ Memory Locket 17 | The Slab, grotta-scorciatoia tra Bellway e zone alte (Key of 
 Memory Locket 18 | Bilewater, bozzolo distruttibile a ovest della panchina nascosta (Faydown Cloak) | 2
 Memory Locket 19 | Bellhart, sopra la Bellhome (Silk Soar) | 3
 Memory Locket 20 | Far Fields, a est di Skarrsinger Karmelita (Silk Soar; Skarrgard black-threaded) | 3
+Memory Locket 21 | Squill (Pharloom Bay) a 320 | 2 | sos
+Memory Locket 22 | Scourer's Fort, dentro una nave ormeggiata al molo sud-est | 2 | sos
+Memory Locket 23 | Saltservant Scratch (Saltbreak Manor), completando il wish Reeler's Rite | 2 | sos
 `},
 
 { id:"craftmetal", name:"Metallo artigiano", icon:"ore", desc:"8 pezzi per costruire strumenti.", text:`
@@ -261,7 +275,7 @@ Craftmetal 7 | Underworks est, in fondo a un tunnel subito a sud della Clawline 
 Craftmetal 8 | Putrified Ducts, estremo est del Pale Lake | 2
 `},
 
-{ id:"bosses", name:"Boss", icon:"skull", desc:"43 boss, 47 contando gli scontri ripetuti.", text:`
+{ id:"bosses", name:"Boss", icon:"skull", desc:"48 boss, 53 contando gli scontri ripetuti (5 del Mar degli Afflitti).", text:`
 ## Atto 1
 Moss Mother · Ruined Chapel | Ruined Chapel, Moss Grotto. Apre Bone Bottom | 1
 Bell Beast | The Marrow. Silk Heart + viaggio in Bellway | 1
@@ -313,6 +327,13 @@ Palestag | Lost Verdania. Cinque memory orb | 3
 Clover Dancers | Lost Verdania. Conjoined Heart | 3
 Plasmified Zango | Wormways | 3
 Lost Lace | The Abyss. Finale Sister of the Void | 3
+## Mar degli Afflitti
+Plasmalax | Fondo del laboratorio di Gamorga (Researcher's Key, poi il pavimento che cede leggendo la tavoletta). Sblocca il Seaswimmer | 2 | sos
+Captain Blueblood · Pharloom Bay | Primo scontro a Pharloom Bay, dopo aver ottenuto Seaswimmer e Seafarer Crest | 2 | sos
+Dreadclaw | Drowned Depths: segui la scia dalla nave abbandonata a nord-est. Lascia la Lodestone | 2 | sos
+Captain Blueblood · Hatchery Rock | Scontro finale del wish Sea of Sorrow. Evoluzione del Seafarer Crest | 2 | sos
+Abersham the Insatiable | Wish omonimo: prima a The Salty Shell (fugge), poi in cima a The Pillars | 2 | sos
+Plasmidia | Usa la Linecaster con la Lifeblood Lure nell'acqua in fondo ai Drowned Depths. Deep Pearl | 2 | sos
 `},
 
 { id:"wishes", name:"Desideri", icon:"scroll", desc:"Missioni secondarie da NPC e Wishwall.", text:`
@@ -377,6 +398,16 @@ LEARN: Bugs of Pharloom | Nuu (Halfway Home): compila il Hunter's Journal. Tool 
 SPRINT: Fastest in Pharloom | Sprintmaster Swift (Far Fields): tre gare. Rosary Necklace, Beast Shard, Mask Shard | 3
 WITNESS: Passing of the Age | Riddle Tablet nei Putrified Ducts (The Herald). Finale Passing of the Age | 3
 STEEL: A Vassal Lost | Steel Seer Zi (Blasted Steps). Growstone | 2 | ss
+## Mar degli Afflitti
+Sea of Sorrow | Wishwall di Pharloom Bay / Meego (Scourer's Fort): sconfiggi Dreadclaw, segui la Lodestone fino a Hatchery Rock e affronta Captain Blueblood. Evoluzione del Seafarer Crest | 2 | sos
+Bugs Adrift | Peep (The Salty Shell), dopo aver scoperto Gamorga: recupera la Lightning Bulb ai Reelers' Raft per Boatbug | 2 | sos
+The Forgotten Sea | Wishwall di Bellhart nell'Atto 3, solo se Pharloom Bay non è ancora stata trovata: Tipp & Pill indicano la via | 3 | sos
+Reeler's Rite | Saltservant Scratch (Saltbreak Manor): pesca 12 Reelbug diversi. Memory Locket | 2 | sos
+Egg Gathering | Wishwall di Pharloom Bay: 6 Groll Egg sulle scogliere sopra la baia. Heavy Rosary Necklace | 2 | sos
+Retrieve Squib Jigs | Wishwall di Pharloom Bay: 4 Squib Jig (Pharloom Bay, Twin Isles, Clambite Cove, Sharpshoal Reef). Salt Satchel | 2 | sos
+Abersham the Insatiable | Wishwall di Pharloom Bay (Grand Hunt): sconfiggi Abersham e porta la Groll Plume a Gurly. Pale Rosary Necklace | 2 | sos
+Mercy for the Scoured | Wishwall di Pharloom Bay: dona 360 rosari | 2 | sos
+Pharloom Bay Supplies | Tipp & Pill: consegna a Brack (Pharloom Bay). 410 rosari (480 nell'Atto 3) | 2 | sos
 `},
 
 { id:"fleas", name:"Pulci", icon:"flea", desc:"30 pulci per la Flea Caravan.", text:`
@@ -412,7 +443,72 @@ Flea 29 · Whispering Vaults | Lungo platforming dopo un passaggio nascosto (Cla
 Flea 30 · Whispering Vaults | In cima alla stanza, spingendo una cassa (Cling Grip) | 2
 `},
 
-{ id:"travel", name:"Viaggio", icon:"bell", desc:"Bellway, Ventrica, Bellshrine e Silkeater.", text:`
+{ id:"reelbugs", name:"Reelbug", icon:"fish", desc:"60 Reelbug da pescare con la Linecaster e consegnare a Saltservant Scratch (Mar degli Afflitti).", text:`
+## Undersea
+Spindlefin | Acque: Twin Isles, The Salty Shell e The Pillars. Vendita: 5 rosari | 2 | sos
+Slig | Acque: Pharloom Bay, Twin Isles, The Salty Shell, Scourer's Fort, le acque vicino al Seaswimmer nei Drowned Depths e l'acqua salata del Weavenest Murglin. Vendita: 5 rosari | 2 | sos
+Squibble | Acque: Pharloom Bay, Twin Isles, Saltbreak Manor, Scourer's Fort e l'acqua salata del Weavenest Murglin. Vendita: 5 rosari | 2 | sos
+Flinnlin | Acque: Scourer's Fort, Reelers' Raft e Saltbreak Manor. Vendita: 15 rosari | 2 | sos
+Sea Criggle | Acque: Pharloom Bay e Clambite Cove. Vendita: 5 rosari | 2 | sos
+Salt Urchin | Acque: Clambite Cove, The Salty Shell. Vendita: 5 rosari | 2 | sos
+Cuegong | Acque: Saltbreak Manor, The Pillars. Vendita: 5 rosari | 2 | sos
+Shell Hermit | Acque: Sharpshoal Reef. Vendita: 5 rosari | 2 | sos
+Pod Hermit | Acque: Sharpshoal Reef. Vendita: 8 rosari | 2 | sos
+Cone Hermit | Acque: Sharpshoal Reef. Vendita: 8 rosari | 2 | sos
+Red Grendis | Acque: Clambite Cove, The Pillars e Hatchery Rock. Vendita: 8 rosari | 2 | sos
+Plasmified Squibble | Acque: Gamorga, Saltbreak Manor e Hatchery Rock (Lifeblood Lure). Vendita: 8 rosari | 2 | sos
+Watertokk | Acque: Gamorga (Lifeblood Lure). Vendita: 15 rosari | 2 | sos
+Plasmella | Acque: Gamorga (Lifeblood Lure). Vendita: 15 rosari | 2 | sos
+Sorsha | Acque: Drowned Depths. Vendita: 5 rosari | 2 | sos
+Lydra | Acque: Drowned Depths. Vendita: 8 rosari | 2 | sos
+Laoma | Acque: Drowned Depths. Vendita: 8 rosari | 2 | sos
+Sea Gel | Acque: Drowned Depths. Vendita: 8 rosari | 2 | sos
+Plasmified Gel | Acque superiori: Drowned Depths (Lifeblood Lure). Vendita: 15 rosari | 2 | sos
+Plasmamor | Acque: Drowned Depths (Lifeblood Lure). Vendita: 8 rosari | 2 | sos
+Grand Sea Gel | Acque più profonde: Drowned Depths. Vendita: 15 rosari | 2 | sos
+Lady's Veil | Acque più profonde: Drowned Depths. Vendita: 15 rosari | 2 | sos
+## Lungitela
+Mosspuggle | Acque: Moss Grotto, Weavenest Atla, Bonegrave e Wormways. Vendita: 5 rosari | 2 | sos
+Pendralin | Acque: Moss Grotto, Weavenest Atla, Bonegrave, Wormways, Lost Verdania e la sezione di Verdania del Memorium. Vendita: 5 rosari | 2 | sos
+Chask | Lava: The Marrow, Far Fields, Deep Docks e Weavenest Atla (Lava Lure); oppure acque: Moss Grotto, Bonegrave, Wormways e Weavenest Atla. Vendita: 5 rosari | 2 | sos
+Marrowmunda | Lava: The Marrow, Deep Docks, Weavenest Atla e la Skull Cave dei Far Fields (Lava Lure). Vendita: 5 rosari | 2 | sos
+Borne | Lava: The Marrow, Deep Docks, Weavenest Atla e la Skull Cave dei Far Fields (Lava Lure). Vendita: 8 rosari | 2 | sos
+Chuttle | Lava: The Marrow, Deep Docks, Far Fields e Weavenest Atla (Lava Lure). Vendita: 8 rosari | 2 | sos
+Gem Chuttle | Lava inferiore: Deep Docks, la Skull Cave dei Far Fields e Weavenest Atla (Lava Lure). Vendita: 15 rosari | 2 | sos
+Lavaslig | Lava: Deep Docks e Far Fields (Lava Lure). Vendita: 5 rosari | 2 | sos
+Skurklin | Lava: Far Fields (Lava Lure). Vendita: 5 rosari | 2 | sos
+Salornia | Acque: Frontier. Vendita: 15 rosari | 2 | sos
+Greyleaf | Acque: Greymoor e Wisp Thicket. Vendita: 5 rosari | 2 | sos
+Raggle | Acque: Greymoor. Vendita: 5 rosari | 2 | sos
+Squarb | Acque: Greymoor, più spesso vicino a Craw Lake. Vendita: 8 rosari | 2 | sos
+Ooglig | Acque: Wisp Thicket. Vendita: 15 rosari | 2 | sos
+Pondpollo | Acque inferiori: Shellwood e la sezione corrispondente del Memorium. Vendita: 5 rosari | 2 | sos
+Splinterswim | Acque: Shellwood e la sezione corrispondente del Memorium. Vendita: 5 rosari | 2 | sos
+Mandara | Acque: Shellwood. Vendita: 8 rosari | 2 | sos
+Servitor Lis | Acque: Weavenest Atla e Weavenest Murglin. Vendita: 15 rosari | 2 | sos
+Gildspindle | Acque: High Halls. Vendita: 8 rosari | 2 | sos
+Engel | Acque: High Halls, più spesso nelle acque alte. Vendita: 15 rosari | 2 | sos
+Smelg | Lava: Underworks (Lava Lure). Vendita: 5 rosari | 2 | sos
+Shardfin | Lava: Underworks e Far Fields (Lava Lure). Vendita: 8 rosari | 2 | sos
+Crust Urchin | Acque: The Slab. Vendita: 5 rosari | 2 | sos
+Okara-kara | Acque: Mount Fay. Vendita: 5 rosari | 2 | sos
+Mneminite | Acque: Mount Fay. Vendita: 8 rosari | 2 | sos
+Mnemonodite | Acque: Brightvein. Vendita: 15 rosari | 2 | sos
+Scutter | Acque: Greymoor, Sinner's Road, Weavenest Atla, Shellwood, Wisp Thicket, The Slab e le parti corrispondenti del Memorium. Vendita: 5 rosari | 2 | sos
+Mucklip | Acque infestate dai Muckmaggot: Sinner's Road, Bilewater, Wisp Thicket e Pharloom Bay; più comune in Sinner's Road. Vendita: 8 rosari | 2 | sos
+Squittle | Acque infestate dai Muckmaggot: Bilewater e Pharloom Bay. Vendita: 5 rosari | 2 | sos
+Morg | Acque infestate dai Muckmaggot: Sinner's Road, Bilewater, Putrified Ducts, Wisp Thicket e Pharloom Bay; più comune in Sinner's Road. Vendita: 5 rosari | 2 | sos
+Scradlug | Acque infestate dagli Slubberlug: Bilewater e acque con Muckmaggot di Pharloom Bay. Vendita: 8 rosari | 2 | sos
+Golsac | Acque infestate dai Muckmaggot: Bilewater, Putrified Ducts e Pharloom Bay; più comune nella parte alta di Bilewater. Vendita: 15 rosari | 2 | sos
+Spit Squittle | Acque infestate dai Muckmaggot: Putrified Ducts. Vendita: 5 rosari | 2 | sos
+Gorrag | Acque infestate dai Muckmaggot: Putrified Ducts. Vendita: 8 rosari | 2 | sos
+Whitewing | Acque: Pale Lake, Frontier e la pozza d'acqua pura di Bilewater. Vendita: 5 rosari | 2 | sos
+Fleur | Acque: Pale Lake. Vendita: 8 rosari | 2 | sos
+Floonid | Acque: Pale Lake e la pozza d'acqua pura di Bilewater. Vendita: 15 rosari | 2 | sos
+Greenleaf | Acque: Lost Verdania e la sezione di Verdania del Memorium. Vendita: 8 rosari | 2 | sos
+`},
+
+{ id:"travel", name:"Viaggio", icon:"bell", desc:"Bellway, Ventrica, Bellshrine, Silkeater e i viaggi in mare.", text:`
 ## Bellway (achievement Connected)
 Bellway · Bone Bottom | Disponibile dopo la Bell Beast | 1
 Bellway · The Marrow | Disponibile dopo la Bell Beast | 1
@@ -450,6 +546,10 @@ Silkeater 6 · Choral Chambers | A ovest della Grand Bellway | 2
 Silkeater 7 · Choral Chambers | A est della sala da pranzo del Great Gourmand | 2
 Silkeater 8 · Whispering Vaults | Stanza a nord degli alloggi di Vaultkeeper Cardinius | 2
 Silkeater 9 · The Cradle | A sud del Terminus | 2
+## Undersea
+Boatbug | Traghetto dalla bancarella più a destra di Pharloom Bay verso le prime isole. Sparisce dopo il Seaswimmer: liberala dalla prigione dello Scourer's Fort con la Brig Key | 2 | sos
+Seaswimmer | Sconfiggi Plasmalax sotto il laboratorio di Gamorga: sommergibile gratuito verso tutte le isole dell'Undersea e i Drowned Depths (achievement Voyager) | 2 | sos
+Silkeater 10 · Scourer's Fort | A est del gauntlet | 2 | sos
 `},
 
 { id:"maps", name:"Mappe", icon:"map", desc:"Mappe di ogni area (achievement Cartographer).", text:`
@@ -484,6 +584,13 @@ Slab Map | Gratis, dal guscio di un cadavere (Key of Indolent) | 2
 Weavenest Atla Map | Gratis, da una tavoletta | 1
 Verdania Map | Gratis, da un accampamento abbandonato | 3
 Abyss Map | Gratis, da una tavoletta | 3
+## Mar degli Afflitti
+Pharloom Bay Map | Squill, 80 | 2 | sos
+Island Maps | Squill, 120 | 2 | sos
+Gamorga Map | Gratis, da una bacheca | 2 | sos
+Scourer's Fort Map | Gratis, da una bacheca | 2 | sos
+Drowned Depths Map | Gratis, da un tavolo d'accampamento | 2 | sos
+Dauntilus Map | Gratis, da una bacheca | 2 | sos
 `},
 
 { id:"relics", name:"Reliquie e Mementi", icon:"relic", desc:"Reliquie, cilindri, mementi, cuori e chiavi.", text:`
@@ -492,6 +599,7 @@ Bone Scroll · Far Fields | A est della casa della Seamstress, su per una corren
 Bone Scroll · Greymoor | A est dell'Halfway Home | 1
 Bone Scroll · Underworks | Underworks ovest | 2
 Bone Scroll · Wisp Thicket | Stanza a est della panchina | 2
+Bone Scroll · Scourer's Fort | Sopra la riva orientale | 2 | sos
 ## Weaver Effigy
 Weaver Effigy · Camora | A ovest di Mosshome, sotto l'ingresso delle Wormways | 1
 Weaver Effigy · Keelal | A est della Chapel of the Witch (dopo Rite of Rebirth) | 2
@@ -501,6 +609,7 @@ Choral Commandment · Mosshome | Bordo ovest di Mosshome, dietro un muro distrut
 Choral Commandment · Whiteward ovest | Lato sinistro della stanza (imboscata di un Dreg Husk) | 2
 Choral Commandment · Jubilana | Jubilana a 180, dopo The Lost Merchant | 2
 Choral Commandment · Whiteward est | Tra i cadaveri (Silk Soar o salto preciso con Faydown) | 3
+Choral Commandment · Saltbreak Manor | Lato destro del seminterrato (muro distruttibile), in fondo a un corridoio pieno di Saltspore | 2 | sos
 ## Rune Harp
 Rune Harp · Weavenest Atla | Sporgenza in alto a sinistra (Needolin + Cling Grip) | 1
 Rune Harp · Weavenest Cindril | Livello inferiore (Needolin, Silkspeed Anklets, Flea Brew) | 2
@@ -514,6 +623,7 @@ Psalm Cylinder · High Halls | Nord-ovest della Ventrica, nel labirinto di tubi 
 Psalm Cylinder · Grindle | Grindle a 240 | 3
 Psalm Cylinder · Whispering Vaults est | Su per il grande pozzo d'aria, poi a ovest | 2
 Sacred Cylinder | Whispering Vaults inferiori, dalle Underworks dopo Trobbio | 2
+Psalm Cylinder · Drowned Depths | In uno stagno vicino a una panchina nella parte bassa: si recupera con la Linecaster | 2 | sos
 ## Mementi
 Sprintmaster Memento | Batti Sprintmaster Swift (Far Fields) quattro volte | 3
 Guardian's Memento | Batti tutti i record di Seth nei giochi di Fleatopia | 3
@@ -522,6 +632,7 @@ Hunter's Memento | Nuu, completando l'intero Hunter's Journal | 3
 Grey Memento | Sconfiggi Watcher at the Edge (Sands of Karak) | 3
 Surface Memento | Needolin su un cadavere all'estremo est della Nameless Town | 3
 Craw Memento | Sconfiggi Crawfather (Craw Lake) | 3
+Reeler's Memento | Saltservant Scratch, dopo aver pescato tutti i 60 Reelbug (achievement Angler) | 2 | sos
 ## Old Hearts
 Encrusted Heart | Crust King Khann, Coral Tower | 3
 Pollen Heart | Nyleth, Grand Gate | 3
@@ -531,6 +642,8 @@ Conjoined Heart | Clover Dancers, Lost Verdania | 3
 Bellhome Key | Dopo il wish Bellhart's Glory (achievement Resident) | 2
 Materium | Montalo nella Bellhome | 2
 Crawbell | Dopo Crawfather | 3
+Scourer's Flag | Brack (Pharloom Bay), dopo aver sconfitto Abersham, Captain Blueblood a Hatchery Rock e almeno un Flinnskipper | 2 | sos
+Bright Shells | Boatbug, con almeno 50 punti nel minigioco di cattura dei Flinnskipper (decorano il Seaswimmer) | 2 | sos
 ## Chiavi
 Simple Key · Pebb | Pebb (Bone Bottom) a 500; nell'Atto 3 Grindle (Blasted Steps) a 600 | 1
 Simple Key · Sinner's Road | Lasciata da un Roachkeeper a nord-est della Sinner's Road | 1
@@ -544,6 +657,15 @@ Surgeon's Key | Whiteward: apre la chiusa sotto la sala operatoria | 2
 Architect's Key | Apre la Chapel of the Architect (Underworks) | 2
 Diving Bell Key | Apre la porta della Diving Bell (Deep Docks) | 3
 Craw Summons | Convocazione alla corte dei Craw | 3
+Simple Key · Squill | Squill (Pharloom Bay) a 660 | 2 | sos
+Researcher's Key | Laboratorio superiore di Gamorga, dopo aver girato le tre valvole dell'isola. Apre il laboratorio inferiore | 2 | sos
+Bedchamber Key | Saltservant Scratch, consegnando 36 Reelbug diversi. Apre la camera da letto di Saltbreak Manor | 2 | sos
+Brig Key | Sharpshoal Reef, dopo Captain Blueblood a Hatchery Rock (gauntlet). Apre la prigione dello Scourer's Fort | 2 | sos
+Lodestone | Sconfiggendo Dreadclaw nei Drowned Depths: indica la via per Hatchery Rock | 2 | sos
+## Pesca
+Linecaster Lure & Net | Saltservant Scratch, insieme alla Linecaster (Reeler's Rite) | 2 | sos
+Lava Lure | Saltservant Scratch, dopo 22 Reelbug diversi: pesca nella lava | 2 | sos
+Lifeblood Lure | Camera da letto di Saltbreak Manor (Bedchamber Key): pesca i Reelbug plasmificati ed evoca Plasmidia | 2 | sos
 `},
 
 { id:"journal", name:"Diario della cacciatrice", icon:"book", desc:"Voci del diario: il numero indica le uccisioni per completarle.", text:`
@@ -796,6 +918,35 @@ Phantom | 1 uccisione
 Lace | 1–2 scontri
 Grand Mother Silk | 1 uccisione
 Lost Lace | 1 · voce extra, non richiesta per True Hunter
+## Mar degli Afflitti
+Squib | 12 uccisioni | 2 | sos
+Kuttler | 10 uccisioni | 2 | sos
+Saltspore | 30 uccisioni | 2 | sos
+Groll | 25 uccisioni | 2 | sos
+Heavy Groll | 10 uccisioni | 2 | sos
+Gust Clam | 8 uccisioni | 2 | sos
+Clambeast | 8 uccisioni | 2 | sos
+Flinnskipper | 40 uccisioni | 2 | sos
+Hook Hermit | 12 uccisioni | 2 | sos
+Harpoon Hermit | 10 uccisioni | 2 | sos
+Winged Hermit | 8 uccisioni | 2 | sos
+Scourer Hookswain | 32 uccisioni | 2 | sos
+Scourer Rigfly | 15 uccisioni | 2 | sos
+Scourer Cannoneer | 32 uccisioni | 2 | sos
+Scourer Breacher | 12 uccisioni | 2 | sos
+Scourer Pinchclaw | 12 uccisioni | 2 | sos
+Scourer Bosun | 2 uccisioni | 2 | sos
+Greensquib | 10 uccisioni | 2 | sos
+Laola | 40 uccisioni | 2 | sos
+Laomuu | 4 uccisioni | 2 | sos
+Creeping Tokk | 8 uccisioni | 2 | sos
+Stalking Tokk | 6 uccisioni | 2 | sos
+Plasmified Kuttler | 8 uccisioni | 2 | sos
+Plasmalax | 1 uccisione | 2 | sos
+Dreadclaw | 1 uccisione | 2 | sos
+Captain Blueblood | 1 uccisione · conta solo lo scontro a Hatchery Rock | 2 | sos
+Abersham the Insatiable | 1 uccisione · conta solo lo scontro a The Pillars | 2 | sos
+Plasmidia | 1 uccisione | 2 | sos
 `},
 
 { id:"achievements", name:"Achievement", icon:"trophy", desc:"Trofei e obiettivi della piattaforma.", text:`
@@ -856,5 +1007,10 @@ Speedrunner | Finisci il gioco in meno di 5 ore
 Steel Soul | Finisci il gioco in modalità Steel Soul
 Steel Heart | 100% e finisci il gioco in Steel Soul
 Pharloom's Heart | Ottieni tutti gli altri trofei (PlayStation)
+## Mar degli Afflitti
+Voyager | Ottieni il Seaswimmer | 2 | sos
+Marauder | Sconfiggi Captain Blueblood | 2 | sos
+Angler | Ricevi il Reeler's Memento | 2 | sos
+Daughter of the Depths | Sconfiggi Plasmidia | 2 | sos
 `}
 ];
