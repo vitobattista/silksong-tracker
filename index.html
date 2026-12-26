@@ -178,6 +178,9 @@ dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:
 #login ol{padding-left:22px;margin:10px 0 14px;color:var(--mute)}
 #login li{margin:6px 0}
 #login b{color:var(--ink);font-weight:700}
+#login .fl{display:block;font-family:Cinzel,serif;font-size:12px;letter-spacing:.08em;color:var(--mute);margin:12px 0 6px}
+#login details.first{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+#login details.first summary{cursor:pointer;color:var(--ink);font-family:Cinzel,serif;font-size:14px;min-height:40px;display:flex;align-items:center}
 #login .tok{width:100%;min-height:48px;padding:0 12px;background:var(--bg);border:1px solid var(--line2);border-radius:4px;font:15px ui-monospace,monospace;color:var(--ink)}
 #login .err{color:#e98a8f;min-height:1.4em;margin:8px 0 0}
 #login .note{font-size:15px;color:var(--dim)}
@@ -665,8 +668,8 @@ async function syncNow(){if(!SY.token||!SY.gist)return;if(SY.running){SY.again=t
   catch(e){syncFail(e)}finally{SY.running=false;if(SY.again){SY.again=false;queueSync()}}}
 function queueSync(){if(!SY.token||!SY.gist)return;clearTimeout(SY.timer);setSync('busy');SY.timer=setTimeout(syncNow,1200)}
 function union(A,B){const O={};GKEYS.forEach(g=>{const a=A[g]||{},b=B[g]||{},o={};SLOTS.forEach(k=>{const x=a[k],y=b[k];if(!x&&!y)return;o[k]={v:1,t:Date.now(),done:[...new Set([...(x?.done||[]),...(y?.done||[])])],opts:{...(y?.opts||{}),...(x?.opts||{})}}});O[g]=o});return O}
-async function doLogin(tok){SY.token=tok;SY.busyLogin=true;const say=m=>{const e=$('#lErr');if(e)e.textContent=m};say('Verifica in corso…');
-  try{const u=await gh('/user');SY.user=u.login;
+async function doLogin(tok,uname){SY.token=tok;SY.busyLogin=true;const say=m=>{const e=$('#lErr');if(e)e.textContent=m};say('Verifica in corso…');
+  try{const u=await gh('/user');SY.user=u.login;if(uname&&uname.toLowerCase()!==u.login.toLowerCase())toast('Il token appartiene a '+u.login+': nel Portachiavi conviene salvarlo con questo nome utente');
     let gist=null;for(let p=1;p<=10&&!gist;p++){const list=await gh('/gists?per_page=100&page='+p);gist=list.find(g=>g.files&&g.files[GFILE]);if(list.length<100)break}
     if(gist){SY.gist=gist.id;const remote=await readRemote(),local=localAll();
       if(filled(remote)&&filled(local)&&JSON.stringify(remote)!==JSON.stringify(local)){SY.busyLogin=false;askMerge(remote,local);return}
@@ -684,19 +687,26 @@ function askMerge(remote,local){const cnt=a=>Object.values(a).reduce((n,x)=>n+Ob
 function renderLogin(){const b=$('#lBody');
   if(SY.token&&SY.gist){const when=SY.last?new Date(SY.last).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'—';
     b.innerHTML=`<dl class="acc"><dt>Account</dt><dd>${esc(SY.user||'')}</dd><dt>Stato</dt><dd>${esc(SY.msg||{ok:'Tutto salvato',busy:'Salvataggio in corso…'}[SY.state]||'')}</dd><dt>Ultima sincronizzazione</dt><dd>${when}</dd><dt>Dove</dt><dd><a href="https://gist.github.com/${esc(SY.user||'')}/${esc(SY.gist)}" target="_blank" rel="noopener">Gist privato ↗</a></dd></dl>
-    <p class="note">Tutti gli slot di entrambi i giochi si salvano automaticamente qualche istante dopo ogni modifica, e si aggiornano quando riapri l'app. Su un altro dispositivo accedi con lo stesso token.</p>
+    <p class="note">Tutti gli slot di entrambi i giochi si salvano automaticamente qualche istante dopo ogni modifica, e si aggiornano quando riapri l'app. Su un altro iPhone, iPad o Mac con lo stesso ID Apple il Portachiavi compila nome utente e token da solo.</p>
     <div class="row"><button class="btn" id="lOut">Esci</button><button class="btn" id="lNow">Sincronizza ora</button><button class="btn pri" id="lClose">Chiudi</button></div>`;
     $('#lOut').onclick=()=>{['token','gist','user'].forEach(k=>store.set(SK+k,''));SY.token=SY.gist=SY.user=null;setSync('off');renderLogin();toast('Disconnesso: i progressi restano su questo dispositivo')};
     $('#lNow').onclick=()=>syncNow();$('#lClose').onclick=()=>login.close();return}
-  b.innerHTML=`<p>Salva i progressi in un <b>Gist privato</b> del tuo account GitHub e ritrovali su ogni dispositivo. Serve un token, da creare una sola volta:</p>
-  <ol><li>Apri <a href="${TOKEN_URL}" target="_blank" rel="noopener"><b>Crea token su GitHub ↗</b></a> (nome e permesso <b>gist</b> sono già compilati).</li>
+  b.innerHTML=`<p>I progressi si salvano in un <b>Gist privato</b> del tuo account GitHub. Per accedere servono il tuo nome utente GitHub e un token, che il <b>Portachiavi iCloud</b> può ricordare al posto tuo.</p>
+  <form id="lForm" method="post" action="#" autocomplete="on">
+  <label class="fl" for="lUser">Nome utente GitHub</label>
+  <input class="tok" id="lUser" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. vitobattista" value="${esc(store.get(SK+'last')||'')}" required>
+  <label class="fl" for="lTok">Token (password)</label>
+  <input class="tok" id="lTok" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ghp_…" required>
+  <p class="note">Hai già salvato il token? Tocca uno dei due campi e scegli la password suggerita sopra la tastiera (o nel menu del campo su Mac): Face ID o Touch ID la compilano da sola.</p>
+  <p class="err" id="lErr" role="alert"></p>
+  <div class="row"><button type="button" class="btn" id="lCancel">Annulla</button><button type="submit" class="btn pri">Accedi</button></div></form>
+  <details class="first"><summary>Prima volta? Crea il token</summary><ol>
+  <li>Apri <a href="${TOKEN_URL}" target="_blank" rel="noopener"><b>Crea token su GitHub ↗</b></a> (nome e permesso <b>gist</b> sono già compilati).</li>
   <li>In <b>Expiration</b> scegli <b>No expiration</b> (o una scadenza lunga).</li>
   <li>In fondo premi <b>Generate token</b> e copia il codice che inizia con <b>ghp_</b>.</li>
-  <li>Incollalo qui sotto. Il token resta solo in questo browser e può toccare soltanto i tuoi Gist.</li></ol>
-  <form id="lForm"><input class="tok" id="lTok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" aria-label="Token GitHub">
-  <p class="err" id="lErr" role="alert"></p>
-  <div class="row"><button type="button" class="btn" id="lCancel">Annulla</button><button class="btn pri">Accedi</button></div></form>`;
-  $('#lForm').onsubmit=e=>{e.preventDefault();const t=$('#lTok').value.trim();if(t.length<20){$('#lErr').textContent='Incolla il token completo.';return}doLogin(t)};
+  <li>Incollalo nel campo Token, scrivi il nome utente e premi <b>Accedi</b>. Quando Safari chiede <b>"Salvare la password?"</b> rispondi <b>Salva</b>: da quel momento il token è nel Portachiavi, anche sul Mac.</li></ol>
+  <p class="note">Se Safari non lo chiede: Impostazioni › App › Password (o l'app Password) › <b>+</b>, sito <b>vitobattista.github.io</b>, utente e token. Il token può toccare soltanto i tuoi Gist.</p></details>`;
+  $('#lForm').onsubmit=e=>{e.preventDefault();const t=$('#lTok').value.trim(),u=$('#lUser').value.trim();if(!u){$('#lErr').textContent='Scrivi il tuo nome utente GitHub.';return}if(t.length<20){$('#lErr').textContent='Incolla il token completo.';return}store.set(SK+'last',u);doLogin(t,u)};
   $('#lCancel').onclick=()=>login.close()}
 const login=$('#login');
 $('#bSync').onclick=()=>{renderLogin();login.showModal()};
