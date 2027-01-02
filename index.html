@@ -381,13 +381,13 @@ body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
 .leaflet-control-attribution{background:rgb(10 9 12/.75)!important;color:var(--dim)!important;font:12px "Cormorant Garamond",serif!important}
 .leaflet-control-attribution a{color:var(--mute)!important}
 .pin{--s:30px;position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#2a2530 0%,#0d0c10 75%);border:1.5px solid rgb(239 233 223/.75);box-shadow:0 0 0 1px #000,0 2px 6px rgb(0 0 0/.8);display:grid;place-items:center;overflow:hidden;transition:transform .12s}
-.pin img{width:82%;height:82%;object-fit:contain;pointer-events:none}
+.wmmap .pin img{width:82%!important;height:82%!important;max-width:none!important;max-height:none!important;object-fit:contain;pointer-events:none}
 .pin.ap{border-style:dashed;border-color:rgb(217 180 106/.85)}
 .pin.ok{opacity:.5;border-color:#6d9a72}
 .pin.ok::after{content:"✓";position:absolute;right:-1px;bottom:-3px;font:700 12px/1 sans-serif;color:#a8e3b0;text-shadow:0 0 3px #000,0 0 3px #000}
 .pin.sel{--s:44px;border-color:var(--red);box-shadow:0 0 0 2px #000,0 0 16px 4px var(--red);opacity:1;z-index:2}
 .leaflet-marker-icon:hover .pin{transform:scale(1.18)}
-.z-lo .pin:not(.sel){--s:11px;border-width:1px;background:var(--ink)}
+.z-lo .pin:not(.sel){--s:8px;border-width:1px;border-color:#000;background:rgb(239 233 223/.9);box-shadow:none}
 .z-lo .pin:not(.sel) img,.z-lo .pin:not(.sel)::after{display:none}
 .z-lo .pin.ok:not(.sel){background:#6d9a72}
 .z-lo .pin.ap:not(.sel){background:var(--gold)}
@@ -414,7 +414,7 @@ body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
  .wmcard{left:0;right:0;bottom:0;width:auto;border-radius:16px 16px 0 0;border-width:1px 0 0;max-height:62%;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
  .wmcard::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 8px}
  .wmcard .row2 .btn{min-height:50px;font-size:14px}
- .pin{--s:34px}.z-md .pin:not(.sel){--s:26px}.z-lo .pin:not(.sel){--s:12px}
+ .pin{--s:34px}.z-md .pin:not(.sel){--s:26px}.z-lo .pin:not(.sel){--s:9px}
  .wmcats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .wmcat{min-height:46px}
 }
