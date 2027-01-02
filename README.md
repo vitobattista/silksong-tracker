@@ -43,6 +43,17 @@ Checklist interattiva di **Hollow Knight: Silksong**: spunta abilità, Silk Skil
 - Le mappe si aprono a schermo intero: tocca o clicca per ingrandire, poi trascina per spostarti.
 - **Guide passo passo** (`guides.js`) per tutti gli obiettivi della storia, i finali, i wish più articolati e alcune abilità: le voci con guida hanno il tag *Guida*.
 
+## Mappa interattiva
+
+Il pulsante **Mappa** (accanto alla ricerca) apre la mappa completa del gioco, zoomabile e trascinabile anche con le dita, con un segnalino per ogni voce che ha un posto. Indirizzi diretti: `#mappa` (Silksong) e `#hk/mappa` (Hollow Knight).
+
+- Tocca un segnalino: scheda con nota, etichette, *Segna come ottenuto* e *Scheda completa*; le voci con più posizioni (nemici del diario, Frammenti d'anima…) si sfogliano con ‹ ›.
+- **Filtri** (pannello a sinistra, foglio dal basso su mobile): categorie, atto, espansione e *Nascondi ottenuti* (condivisi con il tracker), posizioni indicative. Su Silksong si sceglie la mappa con o senza simboli e la versione dell'Atto III (Abisso e Verdania compaiono solo lì).
+- Ricerca per nome di voce o di area; dalla scheda di ogni voce il pulsante **Sulla mappa** la apre già centrata.
+- Bordo pieno = posizione presa dalla mappina della wiki; bordo tratteggiato = posizione indicativa nel centro dell'area (voci senza mappina).
+
+Le mappe sono caricate direttamente dalla wiki (`Silksong_Full_Map_*.png`, `Hallownest_marked_map.png`) e Leaflet da cdnjs solo quando si apre la mappa. Le coordinate stanno in `mapxy.js`: sono state ricavate confrontando automaticamente ogni mappina di posizione (Mapshot) con la mappa completa e prendendo il centro del cerchio rosso (Silksong 640 voci, Hollow Knight 376). Le poche mappine che non combaciano (schermate o zone separate come Palazzo Bianco) sono escluse e le voci ricadono sulla posizione indicativa dell'area.
+
 ## Salvataggio su GitHub (sincronizzazione)
 
 Il Gist `silksong-tracker.json` contiene entrambi i giochi (formato v3: `{"games":{"silksong":{slot…},"hollowknight":{slot…}}}`). Un salvataggio nel vecchio formato v2 viene convertito automaticamente al primo accesso.

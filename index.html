@@ -322,6 +322,102 @@ body[data-game=hollowknight] .hero::before{background:radial-gradient(60% 80% at
 body[data-game=hollowknight] .hero .bg{object-position:60% 40%}
 body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
 @media(max-width:700px){.gsw{margin:0 0 8px}.gsw button{font-size:11px;padding:6px 10px}}
+
+/* --- mappa interattiva --- */
+.bwm{display:inline-flex;align-items:center;gap:8px}
+.bwm svg{width:18px;height:18px;flex:none}
+.wm{position:fixed;inset:0;z-index:70;background:#050407;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.wm[hidden]{display:none}
+.wmbar{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid var(--line);background:#0c0b0f;position:relative;z-index:3}
+.wmbar h2{font-size:16px;letter-spacing:.06em;white-space:nowrap;margin-right:6px}
+.wmbar .search{flex:1 1 180px;max-width:460px;min-height:42px}
+.wmbar .x{font-size:24px;width:44px;min-height:42px;padding:0}
+.wmbar .sp{flex:1}
+#wmF{display:none}
+.wmside{overflow:auto;border-right:1px solid var(--line);background:#0e0d11;padding:14px 14px 24px;overscroll-behavior:contain}
+.wmside h4{font:600 12px Cinzel,serif;letter-spacing:.1em;color:var(--dim);margin:16px 0 8px;text-transform:uppercase}
+.wmside h4:first-child{margin-top:0}
+.wmside .seg{width:100%}.wmside .seg button{flex:1}
+.wmside .tog{min-height:38px;font-size:15px}
+.wmcats{display:grid;gap:4px}
+.wmcat{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:4px;text-align:left;color:var(--mute);background:var(--bg2)}
+.wmcat .ic{width:28px;height:28px}.wmcat .ic img{max-width:100%;max-height:100%}
+.wmcat span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wmcat small{font-family:Cinzel,serif;font-size:11px;color:var(--dim)}
+.wmcat[aria-pressed=true]{color:var(--ink);border-color:var(--line2);background:rgb(255 255 255/.06)}
+.wmcat[aria-pressed=false]{opacity:.55}
+.wmcat[aria-pressed=false] .ic{filter:grayscale(1)}
+.wmall{display:flex;gap:6px;margin-bottom:6px}.wmall .btn{flex:1;min-height:34px;font-size:12px}
+.wmnote{color:var(--dim);font-size:14px;font-style:italic;margin:14px 0 0}
+.wmmap{position:relative;background:#050407}
+#wmMap{position:absolute;inset:0;background:#050407;outline:0}
+.wmload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:500;color:var(--mute);font-style:italic;background:rgb(10 9 12/.85);padding:10px 16px;border:1px solid var(--line);border-radius:6px;pointer-events:none;text-align:center}
+.wmctl{position:absolute;right:12px;top:12px;z-index:500;display:grid;gap:6px}
+.wmctl button{width:44px;height:44px;border:1px solid var(--line2);border-radius:6px;background:rgb(14 13 17/.92);color:var(--ink);font:600 20px Cinzel,serif;display:grid;place-items:center}
+.wmctl svg{width:20px;height:20px}
+.wmres{position:absolute;z-index:600;left:12px;top:12px;width:min(420px,calc(100% - 80px));max-height:min(60vh,520px);overflow:auto;background:#141217;border:1px solid var(--line2);border-radius:8px;box-shadow:0 10px 40px rgb(0 0 0/.6)}
+.wmres button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.wmres button:hover,.wmres button:focus-visible{background:rgb(255 255 255/.05)}
+.wmres .ic{width:32px;height:32px}.wmres .ic img{max-width:100%;max-height:100%}
+.wmres b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wmres small{color:var(--dim);font-size:14px}
+.wmres p{margin:0;padding:12px;color:var(--dim);font-style:italic}
+.wmcard{position:absolute;z-index:600;right:12px;bottom:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#141217;border:1px solid var(--line2);border-radius:10px;box-shadow:0 10px 40px rgb(0 0 0/.7);padding:14px 16px 16px}
+.wmcard .hd{display:grid;grid-template-columns:64px minmax(0,1fr) 36px;gap:12px;align-items:center}
+.wmcard .hd .ic{width:64px;height:64px}.wmcard .hd .ic img{max-width:100%;max-height:100%}
+.wmcard h3{font-size:18px}
+.wmcard .en{font-style:italic;color:var(--dim);font-size:14px}
+.wmcard .grpn{color:var(--mute);font-size:14px;margin-top:2px}
+.wmcard .x{font-size:24px;color:var(--mute);width:36px;height:36px;align-self:start}
+.wmcard .note{margin:10px 0 6px;font-size:16px}
+.wmcard .tags{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.wmcard .ap{color:var(--gold);font-size:14px;font-style:italic;margin:6px 0 0}
+.wmcard .row2{display:flex;gap:8px;margin-top:12px}.wmcard .row2 .btn{flex:1}
+.wmcard .nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;color:var(--mute);font-size:15px}
+.wmcard .nav button{width:40px;height:36px;border:1px solid var(--line);border-radius:4px;font-size:20px}
+.wmcard.ok .hd .ic{filter:grayscale(.2) brightness(.9)}
+/* segnalini */
+.leaflet-container{font:inherit;background:#050407}
+.leaflet-control-attribution{background:rgb(10 9 12/.75)!important;color:var(--dim)!important;font:12px "Cormorant Garamond",serif!important}
+.leaflet-control-attribution a{color:var(--mute)!important}
+.pin{--s:30px;position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#2a2530 0%,#0d0c10 75%);border:1.5px solid rgb(239 233 223/.75);box-shadow:0 0 0 1px #000,0 2px 6px rgb(0 0 0/.8);display:grid;place-items:center;overflow:hidden;transition:transform .12s}
+.pin img{width:82%;height:82%;object-fit:contain;pointer-events:none}
+.pin.ap{border-style:dashed;border-color:rgb(217 180 106/.85)}
+.pin.ok{opacity:.5;border-color:#6d9a72}
+.pin.ok::after{content:"✓";position:absolute;right:-1px;bottom:-3px;font:700 12px/1 sans-serif;color:#a8e3b0;text-shadow:0 0 3px #000,0 0 3px #000}
+.pin.sel{--s:44px;border-color:var(--red);box-shadow:0 0 0 2px #000,0 0 16px 4px var(--red);opacity:1;z-index:2}
+.leaflet-marker-icon:hover .pin{transform:scale(1.18)}
+.z-lo .pin:not(.sel){--s:11px;border-width:1px;background:var(--ink)}
+.z-lo .pin:not(.sel) img,.z-lo .pin:not(.sel)::after{display:none}
+.z-lo .pin.ok:not(.sel){background:#6d9a72}
+.z-lo .pin.ap:not(.sel){background:var(--gold)}
+.z-md .pin:not(.sel){--s:22px}
+.z-md .pin.ok:not(.sel)::after{font-size:9px}
+@media(max-width:1000px){
+ .wm{grid-template-columns:minmax(0,1fr)}
+ #wmF{display:inline-flex;align-items:center;justify-content:center}
+ .wmside{position:absolute;left:0;right:0;bottom:0;z-index:650;max-height:76%;border:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgb(0 0 0/.7);transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .wmside.open{transform:none}
+ .wmside::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 12px}
+ .wmcats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wmmap{grid-row:2}
+}
+@media(max-width:700px){
+ .wmbar{padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));gap:6px}
+ .wmbar h2,.wmbar .sp{display:none}
+ .wmbar .search{flex:1 1 0;max-width:none;min-height:44px;font-size:16px;padding:0 10px}
+ .wmbar #wmF{padding:0 10px;min-height:44px}
+ .wmmap .leaflet-control-attribution{display:none}
+ .wmctl{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));right:10px}
+ .wmctl .zb{display:none}
+ .wmres{left:8px;right:8px;top:8px;width:auto}
+ .wmcard{left:0;right:0;bottom:0;width:auto;border-radius:16px 16px 0 0;border-width:1px 0 0;max-height:62%;padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+ .wmcard::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 8px}
+ .wmcard .row2 .btn{min-height:50px;font-size:14px}
+ .pin{--s:34px}.z-md .pin:not(.sel){--s:26px}.z-lo .pin:not(.sel){--s:12px}
+ .wmcats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .wmcat{min-height:46px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.embers{display:none}}
 </style>
 </head>
@@ -354,6 +450,7 @@ body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
 <div class="ctlw">
   <div class="ctl">
     <input class="search" id="q" type="search" placeholder="Cerca…" aria-label="Cerca">
+    <button class="btn bwm" id="bWM" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><span>Mappa</span></button>
     <button class="btn mopt" id="bMore" aria-expanded="false" aria-controls="more">Opzioni<i id="nf"></i></button>
     <div class="more" id="more">
     <div class="seg" id="acts" role="group" aria-label="Filtra per atto">
@@ -408,6 +505,16 @@ body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
   <div class="lbbar"><span id="lbT"></span><button class="btn" id="lbZ">Ingrandisci</button><button class="btn" id="lbX" aria-label="Chiudi">×</button></div>
   <div class="lbv" id="lbV"><img id="lbI" alt=""><p class="lbload" id="lbL">Caricamento della mappa…</p></div>
 </div>
+<div class="wm" id="wm" role="dialog" aria-modal="true" aria-labelledby="wmT" hidden>
+  <div class="wmbar"><button class="btn x" id="wmX" aria-label="Chiudi la mappa">×</button><h2 id="wmT">Mappa</h2><input class="search" id="wmQ" type="search" placeholder="Cerca sulla mappa…" aria-label="Cerca sulla mappa" autocomplete="off"><span class="sp"></span><button class="btn" id="wmF" aria-expanded="false" aria-controls="wmSide">Filtri<i id="wmNF" style="font-style:normal;margin-left:6px;color:var(--red)"></i></button></div>
+  <aside class="wmside" id="wmSide" aria-label="Filtri della mappa"></aside>
+  <div class="wmmap"><div id="wmMap" tabindex="0" aria-label="Mappa interattiva: trascina per spostarti, pizzica o usa la rotella per lo zoom"></div>
+    <div class="wmload" id="wmL">Caricamento della mappa…</div>
+    <div class="wmctl"><button class="zb" id="wmZi" aria-label="Avvicina">+</button><button class="zb" id="wmZo" aria-label="Allontana">−</button><button id="wmFit" aria-label="Mostra tutta la mappa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    <div class="wmres" id="wmRes" hidden></div>
+    <div class="wmcard" id="wmCard" hidden></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Annulla</button></div>
 
 <script src="data.js"></script>
@@ -419,6 +526,7 @@ body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
 <script src="hk-maps.js"></script>
 <script src="hk-guides.js"></script>
 <script src="it.js"></script>
+<script src="mapxy.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -528,7 +636,7 @@ function renderPane(){
     (hits.length?CATS.map(c=>{const h=hits.filter(x=>x.cat===c.id);return h.length?`<section class="grp"><h3>${esc(c.name)}<small>${h.length}</small></h3><div class="list">${h.map(rowHTML).join('')}</div></section>`:''}).join(''):'<p class="empty">Nessuna traccia. Prova con il nome italiano o inglese dell\'oggetto o dell\'area.</p>');return}
   const c=CATS.find(x=>x.id===cur),u=units(c.items),v=viewOf(c.id);
   el.innerHTML=`<div class="phead">${orn('top','min(300px,70%)')}<h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p><div class="cnt">${u.ok} / ${u.tot}</div><div class="meter"><i style="width:${u.tot?u.ok/u.tot*100:0}%"></i></div>
-    <div class="vt"><button class="btn${v==='grid'?' pri':''}" data-v="grid" aria-pressed="${v==='grid'}">Griglia</button><button class="btn${v==='list'?' pri':''}" data-v="list" aria-pressed="${v==='list'}">Lista</button>${MP.W!=null?`<button class="btn" data-world="1">${GM.world}</button>`:''}</div></div>`+
+    <div class="vt"><button class="btn${v==='grid'?' pri':''}" data-v="grid" aria-pressed="${v==='grid'}">Griglia</button><button class="btn${v==='list'?' pri':''}" data-v="list" aria-pressed="${v==='list'}">Lista</button>${XY[G]?`<button class="btn" data-wm="1">Mappa interattiva</button>`:''}</div></div>`+
     (c.groups.map((g,gi)=>{const items=filt(g.items);if(!items.length)return'';const gu=units(g.items);
       return `<section class="grp"><h3>${esc(g.name||c.name)} <small>${gu.ok}/${gu.tot}</small><button class="lk" data-g="${gi}">${gu.ok===gu.tot?'togli tutti':'segna tutti'}</button></h3><div class="${v}">${items.map(v==='grid'?tileHTML:rowHTML).join('')}</div></section>`}).join('')||'<p class="empty">Niente da mostrare con questi filtri.</p>');
 }
@@ -561,7 +669,7 @@ function renderDet(){
   const ok=done.has(it.id),cat=CATS.find(x=>x.id===it.cat);
   d.innerHTML=`<button class="x" id="dx" aria-label="Chiudi">×</button><div class="big${ok?' ok':''}">${icon(it.img,160)}</div><h3>${esc(it.name)}</h3>${it.en!==it.name?`<div class="en">${esc(it.en)}</div>`:''}<div class="grpn">${esc(cat.name)}${it.group?' · '+esc(it.group):''}</div>${orn('hbottom','200px')}
     ${it.note?`<p class="note">${esc(it.note)}</p>`:''}<div class="tags">${tags(it)}</div>
-    <div class="act"><button class="btn${ok?'':' pri'}" data-t="${it.id}">${ok?'Segna come mancante':'Segna come ottenuto'}</button></div>${extraHTML(it)}
+    <div class="act"><button class="btn${ok?'':' pri'}" data-t="${it.id}">${ok?'Segna come mancante':'Segna come ottenuto'}</button>${XY[G]&&hasPos(it.id)?`<button class="btn" data-wm="${it.id}">Sulla mappa</button>`:''}</div>${extraHTML(it)}
     <a class="wiki" href="https://hollowknight.wiki/w/${encodeURIComponent(it.wiki.replace(/ /g,'_'))}" target="_blank" rel="noopener">Apri nella wiki ↗</a>`;
 }
 function render(){renderTop();renderPane();renderDet();
@@ -603,6 +711,7 @@ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 document.addEventListener('click',e=>{
   const mb=e.target.closest('[data-map]');if(mb){openMap(+mb.dataset.map,mb.dataset.mt);return}
   if(e.target.closest('[data-world]')){if(MP.W!=null)openMap(MP.W,GM.world);return}
+  const wb=e.target.closest('[data-wm]');if(wb){openWM(wb.dataset.wm==='1'?null:wb.dataset.wm);return}
   const gb=e.target.closest('#gsw [data-game]');if(gb){if(gb.dataset.game!==G)setGame(gb.dataset.game);return}
   const t=e.target.closest('[data-t]');if(t){toggle(t.dataset.t);return}
   const s=e.target.closest('[data-sel]');if(s){sel=s.dataset.sel;document.querySelectorAll('[aria-selected=true]').forEach(n=>n.setAttribute('aria-selected','false'));document.querySelectorAll(`[data-id="${sel}"]`).forEach(n=>n.setAttribute('aria-selected','true'));renderDet();if(SHEET.matches)sheet('det');return}
@@ -612,7 +721,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-g]');if(g){const grp=CATS.find(x=>x.id===cur).groups[g.dataset.g];const items=grp.items.filter(visible);const all=items.every(i=>done.has(i.id));
     snapshot(all?`Tolti: ${grp.name||'gruppo'}`:`Segnati: ${grp.name||'gruppo'}`);items.forEach(i=>all?done.delete(i.id):done.add(i.id));save();render()}
 });
-document.addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')closeMap();return}if(e.target.matches('input,textarea,select')||dlg.open)return;
+document.addEventListener('keydown',e=>{if(!wmEl.hidden){if(e.key==='Escape'&&!e.target.matches('#wmQ')){if(!$('#wmRes').hidden)$('#wmRes').hidden=true;else if($('#wmSide').classList.contains('open'))wmSheet(false);else if(WM.sel)wmSelect(null);else closeWM()}return}if(!lb.hidden){if(e.key==='Escape')closeMap();return}if(e.target.matches('input,textarea,select')||dlg.open)return;
   if(e.key==='ArrowRight'&&e.altKey||e.key==='e'||e.key==='E')step(1);else if(e.key==='ArrowLeft'&&e.altKey||e.key==='q'||e.key==='Q')step(-1);
   else if(e.key==='Escape')sheet(null)});
 $('#q').addEventListener('input',e=>{query=e.target.value.trim();sel=null;renderTop();renderPane();renderDet();renderNav()});
@@ -621,7 +730,7 @@ $('#dlcs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#hide').onchange=e=>{opts.hide=e.target.checked;save();render()};
 $('#steel').onchange=e=>{opts.steel=e.target.checked;save();render()};
 $('#slot').onchange=e=>{slot=e.target.value;load();store.set(GM.key+'slot',slot);sel=null;render();toast('Slot '+['','I','II','III','IV'][slot]+' caricato')};
-addEventListener('hashchange',()=>{let h=location.hash.slice(1);const g=h.startsWith('hk/')?'hollowknight':'silksong';h=h.replace(/^hk\//,'');if(g!==G)setGame(g,h);else if(CATS.some(c=>c.id===h)&&h!==cur)go(h)});
+addEventListener('hashchange',()=>{let h=location.hash.slice(1);const g=h.startsWith('hk/')?'hollowknight':'silksong';h=h.replace(/^hk\//,'');if(h==='mappa'){if(g!==G)setGame(g);if(wmEl.hidden)openWM();return}if(!wmEl.hidden)closeWM(true);if(g!==G)setGame(g,h);else if(CATS.some(c=>c.id===h)&&h!==cur)go(h)});
 
 /* --- dialoghi --- */
 const dlg=$('#dlg');
@@ -720,6 +829,114 @@ addEventListener('online',()=>SY.token&&syncNow());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY.token&&Date.now()-SY.last>20000)syncNow();
   if(document.visibilityState==='hidden'&&SY.timer&&SY.token){clearTimeout(SY.timer);syncNow()}});
 
+/* --- mappa interattiva (Leaflet, caricato solo quando serve) --- */
+const XY={silksong:window.SS_XY,hollowknight:window.HK_XY};
+const WM={map:null,layer:null,pend:null,group:null,markers:new Map(),sel:null,selPt:0,prefs:null,lf:null,g:null,pushed:false,pos:null,posG:null,areas:{}};
+const wmEl=$('#wm');
+function wmPrefs(){if(!WM.prefs||WM.prefs.g!==G){let p={};try{p=JSON.parse(store.get('tracker:wm:'+G)||'{}')}catch(e){}
+  WM.prefs={g:G,off:Array.isArray(p.off)?p.off:['journal'],style:p.style==='clean'?'clean':'marked',ruin:!!p.ruin,approx:p.approx!==false}}return WM.prefs}
+function wmSavePrefs(){const p=WM.prefs;store.set('tracker:wm:'+G,JSON.stringify({off:p.off,style:p.style,ruin:p.ruin,approx:p.approx}))}
+/* posizioni: esatte dalla mappina, oppure indicative attorno al centro dell'area */
+function posAll(){if(WM.posG===G&&WM.pos)return WM.pos;const X=XY[G],P={},byA={};WM.posG=G;WM.pos=P;WM.areas={};if(!X)return P;
+  const aof=new Map();const A=it=>{if(!aof.has(it.id))aof.set(it.id,areaOf(it));return aof.get(it.id)};
+  ALL.forEach(it=>{const p=X.P[it.id];if(!p)return;const pts=[];for(let i=1;i<p.length;i+=2)pts.push([p[i],p[i+1]]);P[it.id]={pts};const a=A(it);if(a&&!/^(Marrow|Cradle|Slab|Abyss|Verdania)$/.test(a))(byA[a]=byA[a]||[]).push(pts[0])});
+  const cen={};Object.entries(byA).forEach(([a,l])=>{if(l.length<2)return;const xs=l.map(q=>q[0]).sort((x,y)=>x-y),ys=l.map(q=>q[1]).sort((x,y)=>x-y);
+    cen[a]=[xs[xs.length>>1],ys[ys.length>>1]];WM.areas[a]=[xs[Math.floor(xs.length*.1)],ys[Math.floor(ys.length*.1)],xs[Math.ceil(xs.length*.9)-1],ys[Math.ceil(ys.length*.9)-1]]});
+  const k={};ALL.forEach(it=>{if(P[it.id])return;const a=A(it);if(!a||!cen[a])return;const n=k[a]=(k[a]||0)+1,ang=n*2.399,r=34*Math.sqrt(n);
+    P[it.id]={pts:[[Math.round(cen[a][0]+Math.cos(ang)*r),Math.round(cen[a][1]+Math.sin(ang)*r)]],ap:1,area:a}});
+  return P}
+const hasPos=id=>!!posAll()[id];
+function loadLeaflet(){if(window.L&&L.map)return Promise.resolve();if(WM.lf)return WM.lf;
+  WM.lf=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.append(l);
+    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=res;s.onerror=()=>{WM.lf=null;rej(new Error('leaflet'))};document.head.append(s)});return WM.lf}
+const wmKey=()=>{const p=wmPrefs();if(G!=='silksong')return'marked';return p.ruin?(p.style==='clean'?'ruinClean':'ruinMarked'):p.style};
+function wmInit(){const X=XY[G];if(WM.map&&WM.g===G)return;if(WM.map){WM.map.remove();WM.map=null;WM.layer=WM.pend=null}
+  WM.g=G;WM.bounds=[[-X.H,0],[0,X.W]];
+  const m=L.map('wmMap',{crs:L.CRS.Simple,minZoom:-5,maxZoom:1.5,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:100,zoomControl:false,maxBounds:L.latLngBounds(WM.bounds).pad(.2),maxBoundsViscosity:.7,bounceAtZoomLimits:false,keyboardPanDelta:120});
+  m.attributionControl.setPrefix(false);WM.map=m;WM.group=L.layerGroup().addTo(m);
+  m.on('zoomend',wmZoomCls);m.on('click',()=>{if($('#wmSide').classList.contains('open')){wmSheet(false);return}wmSelect(null)});
+  m.fitBounds(WM.bounds);m.setMinZoom(m.getBoundsZoom(WM.bounds)-.75)}
+function wmLayer(){const X=XY[G],url=MB+X.L[wmKey()];if((WM.pend||WM.layer)&&(WM.pend||WM.layer)._url===url)return;
+  const ld=$('#wmL');ld.hidden=false;ld.textContent='Caricamento della mappa…';
+  const ov=L.imageOverlay(url,WM.bounds,{attribution:'Mappa e coordinate dalle mappe di <a href="https://hollowknight.wiki/" target="_blank" rel="noopener">hollowknight.wiki</a> · © Team Cherry',className:'wmimg'});WM.pend=ov;
+  ov.on('load',()=>{if(WM.pend!==ov)return;ld.hidden=true;if(WM.layer)WM.map.removeLayer(WM.layer);WM.layer=ov;WM.pend=null});
+  ov.on('error',()=>{if(WM.pend===ov)ld.textContent='Mappa non disponibile: serve la connessione alla wiki.'});
+  ov.addTo(WM.map);ov.bringToBack()}
+function wmZoomCls(){if(!WM.map)return;const z=WM.map.getZoom()-WM.map.getBoundsZoom(WM.bounds),c=$('#wmMap');c.classList.toggle('z-lo',z<1);c.classList.toggle('z-md',z>=1&&z<2)}
+const wmVis=it=>{const p=wmPrefs(),P=posAll()[it.id];return P&&!p.off.includes(it.cat)&&(p.approx||!P.ap)&&filt([it]).length>0};
+const wmPin=it=>`<span class="pin${done.has(it.id)?' ok':''}${posAll()[it.id].ap?' ap':''}${WM.sel===it.id?' sel':''}">${it.img!=null?`<img src="${src(it.img,64)}" alt="" decoding="async">`:''}</span>`;
+function wmAdd(it){const P=posAll()[it.id];const ms=P.pts.map((q,i)=>{const mk=L.marker([-q[1],q[0]],{icon:L.divIcon({className:'wmk',html:wmPin(it),iconSize:[0,0]}),keyboard:false,title:it.name,riseOnHover:true,zIndexOffset:WM.sel===it.id?1000:0});
+    mk.on('click',e=>{L.DomEvent.stopPropagation(e);wmSelect(it.id,i)});mk.addTo(WM.group);return mk});WM.markers.set(it.id,ms);return ms}
+function wmDraw(){if(!WM.map)return;WM.group.clearLayers();WM.markers=new Map();ALL.filter(wmVis).forEach(wmAdd);
+  if(WM.sel&&!WM.markers.has(WM.sel)&&posAll()[WM.sel])wmAdd(BYID[WM.sel]);wmSide()}
+function wmMark(id){(WM.markers.get(id)||[]).forEach(m=>m.getElement()?.querySelector('.pin')?.classList.toggle('ok',done.has(id)))}
+function wmSelect(id,i=0,fly){const prev=WM.sel;WM.sel=id;WM.selPt=i;
+  if(prev&&prev!==id)(WM.markers.get(prev)||[]).forEach(m=>{m.getElement()?.querySelector('.pin')?.classList.remove('sel');m.setZIndexOffset(0)});
+  if(id){if(!WM.markers.has(id))wmAdd(BYID[id]);WM.markers.get(id).forEach(m=>{m.getElement()?.querySelector('.pin')?.classList.add('sel');m.setZIndexOffset(1000)})}
+  wmCard();if(id&&fly)wmFly(id,i)}
+function wmFly(id,i){const q=posAll()[id].pts[i],m=WM.map;const z=Math.max(m.getZoom(),m.getBoundsZoom(WM.bounds)+2.25);
+  const card=$('#wmCard'),mob=MOB.matches;let off=[0,0];if(!card.hidden){const r=card.getBoundingClientRect();off=mob?[0,r.height/2]:[r.width/2,0]}
+  const c=m.unproject(m.project([-q[1],q[0]],z).add(off),z);m.flyTo(c,z,{duration:.55})}
+function wmFocus(id){const it=BYID[id];if(!it||!hasPos(id))return;const p=wmPrefs();if(p.off.includes(it.cat)){p.off=p.off.filter(c=>c!==it.cat);wmSavePrefs();wmDraw()}
+  wmSelect(id,0,false);requestAnimationFrame(()=>wmFly(id,0))}
+function wmCard(){const c=$('#wmCard'),it=WM.sel&&BYID[WM.sel];if(!it){c.hidden=true;return}const P=posAll()[it.id],ok=done.has(it.id),cat=CATS.find(x=>x.id===it.cat),n=P.pts.length;
+  c.className='wmcard'+(ok?' ok':'');c.hidden=false;
+  c.innerHTML=`<div class="hd">${icon(it.img,96)}<div><h3>${esc(it.name)}</h3>${it.en!==it.name?`<div class="en">${esc(it.en)}</div>`:''}<div class="grpn">${esc(cat.name)}${it.group?' · '+esc(it.group):''}</div></div><button class="x" id="wmCx" aria-label="Chiudi la scheda">×</button></div>
+    ${it.note?`<p class="note">${esc(it.note)}</p>`:''}<div class="tags">${tags(it)}</div>
+    ${P.ap?`<p class="ap">Posizione indicativa: l'oggetto si trova in ${esc(tr(P.area))}. Apri la scheda completa per la mappina precisa.</p>`:''}
+    ${n>1?`<div class="nav"><button data-wmp="-1" aria-label="Posizione precedente">‹</button><span>Posizione ${WM.selPt+1} di ${n}</span><button data-wmp="1" aria-label="Posizione successiva">›</button></div>`:''}
+    <div class="row2"><button class="btn${ok?'':' pri'}" data-wmt="${it.id}">${ok?'Segna come mancante':'Segna come ottenuto'}</button><button class="btn" data-wmo="${it.id}">Scheda completa</button></div>`}
+function wmSide(){const p=wmPrefs(),P=posAll();const vis=it=>P[it.id]&&filt([it]).length&&(p.approx||!P[it.id].ap);
+  const cats=CATS.map(c=>{const l=c.items.filter(vis);return{c,n:l.length,ok:l.filter(i=>done.has(i.id)).length}}).filter(x=>x.n);
+  const tot=ALL.filter(visible).length,np=ALL.filter(it=>visible(it)&&P[it.id]).length,ap=ALL.filter(it=>visible(it)&&P[it.id]&&P[it.id].ap).length;
+  const seg=(attr,list,curv)=>`<div class="seg">${list.map(([k,l])=>`<button data-${attr}="${k}" aria-pressed="${k===curv}">${l}</button>`).join('')}</div>`;
+  $('#wmSide').innerHTML=(G==='silksong'?`<h4>Mappa</h4>${seg('wms',[['marked','Con simboli'],['clean','Pulita']],p.style)}<label class="tog"><input type="checkbox" id="wmRuin"${p.ruin?' checked':''}> Lungitela nell'Atto III</label>`:'')
+    +`<h4>${G==='silksong'?'Atto':'Contenuto'}</h4>${seg('wma',GM.acts,opts.act)}${GM.dlcs?`<h4>Espansione</h4>${seg('wmd',GM.dlcs,opts.dlc)}`:''}
+    <label class="tog"><input type="checkbox" id="wmHide"${opts.hide?' checked':''}> Nascondi ottenuti</label><label class="tog"><input type="checkbox" id="wmAp"${p.approx?' checked':''}> Posizioni indicative (${ap})</label>
+    <h4>Categorie</h4><div class="wmall"><button class="btn" data-wmall="1">Tutte</button><button class="btn" data-wmall="0">Nessuna</button></div>
+    <div class="wmcats">${cats.map(({c,n,ok})=>`<button class="wmcat" data-wmc="${c.id}" aria-pressed="${!p.off.includes(c.id)}">${icon(c.img,64)}<span>${esc(c.name)}</span><small>${ok}/${n}</small></button>`).join('')}</div>
+    <p class="wmnote">${np} voci su ${tot} hanno un posto sulla mappa. Bordo pieno: posizione dalla mappina della wiki · bordo tratteggiato: posizione indicativa nell'area. Tocca un segnalino per i dettagli.</p><p class="wmnote">Mappe e coordinate ricavate dalle mappe di <a href="https://hollowknight.wiki/" target="_blank" rel="noopener" style="color:var(--mute)">hollowknight.wiki</a> (CC BY-SA) · © Team Cherry.</p>`;
+  const nf=(opts.act?1:0)+(opts.dlc?1:0)+(opts.hide?1:0)+p.off.filter(c=>cats.some(x=>x.c.id===c)).length;$('#wmNF').textContent=nf?'◆'+nf:''}
+function wmSheet(o){$('#wmSide').classList.toggle('open',o);$('#wmF').setAttribute('aria-expanded',o)}
+function wmSearch(){const q=$('#wmQ').value.trim().toLowerCase(),r=$('#wmRes');if(!q){r.hidden=true;return}const P=posAll();
+  const areas=Object.keys(WM.areas).filter(a=>(a+' '+tr(a)).toLowerCase().includes(q)).slice(0,4);
+  const hits=ALL.filter(it=>P[it.id]&&visible(it)&&(it.name+' '+it.en+' '+it.note+' '+it.group).toLowerCase().includes(q)).slice(0,40);
+  r.hidden=false;r.innerHTML=areas.map(a=>`<button data-wmarea="${esc(a)}"><span class="ic noimg"></span><span><b>${esc(tr(a))}</b><small>Area · vai sulla mappa</small></span></button>`).join('')
+    +hits.map(it=>`<button data-wmgo="${it.id}">${icon(it.img,64)}<span><b>${esc(it.name)}</b><small>${esc(CATS.find(c=>c.id===it.cat).name)}${it.group?' · '+esc(it.group):''}</small></span></button>`).join('')
+    +(hits.length||areas.length?'':'<p>Nessuna voce con un posto sulla mappa.</p>')}
+async function openWM(focus){if(!XY[G]){toast('Mappa non disponibile per questo gioco');return}
+  wmEl.hidden=false;document.body.style.overflow='hidden';$('#wmT').textContent=GM.world;$('#wmQ').placeholder=G==='silksong'?'Cerca a Lungitela: oggetto, boss, area…':'Cerca a Nidosacro: oggetto, boss, area…';
+  if(!location.hash.endsWith('mappa')){history.pushState(null,'','#'+HP()+'mappa');WM.pushed=true}
+  try{await loadLeaflet()}catch(e){$('#wmL').hidden=false;$('#wmL').textContent='Impossibile caricare la mappa: controlla la connessione.';return}
+  if(wmEl.hidden)return;wmInit();wmLayer();WM.sel=focus&&hasPos(focus)?focus:null;wmDraw();wmZoomCls();WM.map.invalidateSize();
+  if(WM.sel)wmFocus(WM.sel);else wmCard();$('#wmX').focus({preventScroll:true})}
+function closeWM(fromHash){if(wmEl.hidden)return;if(!fromHash&&WM.pushed){WM.pushed=false;history.back();return}
+  WM.pushed=false;wmEl.hidden=true;document.body.style.overflow='';wmSheet(false);$('#wmRes').hidden=true;
+  if(location.hash.endsWith('mappa'))history.replaceState(null,'','#'+HP()+cur);render()}
+window.__tracker={WM,openWM,setGame:g=>setGame(g),go:c=>go(c)};
+$('#bWM').onclick=()=>openWM();$('#wmX').onclick=()=>closeWM();$('#wmF').onclick=()=>wmSheet(!$('#wmSide').classList.contains('open'));
+$('#wmZi').onclick=()=>WM.map&&WM.map.zoomIn();$('#wmZo').onclick=()=>WM.map&&WM.map.zoomOut();$('#wmFit').onclick=()=>WM.map&&WM.map.flyToBounds(WM.bounds,{duration:.5});
+$('#wmQ').addEventListener('input',wmSearch);$('#wmQ').addEventListener('focus',wmSearch);
+$('#wmQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#wmRes button');if(b)b.click()}else if(e.key==='Escape'){$('#wmQ').value='';$('#wmRes').hidden=true}});
+wmEl.addEventListener('click',e=>{const t=e.target;let b;
+  if(!t.closest('#wmRes,#wmQ'))$('#wmRes').hidden=true;
+  if(b=t.closest('[data-wmgo]')){$('#wmRes').hidden=true;$('#wmQ').blur();wmSheet(false);wmFocus(b.dataset.wmgo);return}
+  if(b=t.closest('[data-wmarea]')){$('#wmRes').hidden=true;$('#wmQ').blur();const r=WM.areas[b.dataset.wmarea];WM.map.flyToBounds([[-r[3]-60,r[0]-60],[-r[1]+60,r[2]+60]],{duration:.6});return}
+  if(b=t.closest('[data-wmt]')){const id=b.dataset.wmt;toggle(id);wmMark(id);wmCard();wmSide();if(opts.hide)setTimeout(wmDraw,350);return}
+  if(b=t.closest('[data-wmo]')){const it=BYID[b.dataset.wmo];closeWM();setTimeout(()=>{go(it.cat);sel=it.id;renderPane();renderDet();if(SHEET.matches)sheet('det');else document.querySelector(`[data-id="${it.id}"]`)?.scrollIntoView({block:'center'})},60);return}
+  if(b=t.closest('[data-wmp]')){const n=posAll()[WM.sel].pts.length;WM.selPt=(WM.selPt+ +b.dataset.wmp+n)%n;wmCard();wmFly(WM.sel,WM.selPt);return}
+  if(t.closest('#wmCx')){wmSelect(null);return}
+  if(b=t.closest('[data-wms]')){wmPrefs().style=b.dataset.wms;wmSavePrefs();wmLayer();wmSide();return}
+  if(b=t.closest('[data-wma]')){opts.act=b.dataset.wma;if(G==='silksong'&&opts.act==='3'&&!wmPrefs().ruin){WM.prefs.ruin=true;wmSavePrefs();wmLayer()}save();wmDraw();return}
+  if(b=t.closest('[data-wmd]')){opts.dlc=b.dataset.wmd;save();wmDraw();return}
+  if(b=t.closest('[data-wmc]')){const p=wmPrefs(),c=b.dataset.wmc;p.off=p.off.includes(c)?p.off.filter(x=>x!==c):[...p.off,c];wmSavePrefs();wmDraw();return}
+  if(b=t.closest('[data-wmall]')){const p=wmPrefs();p.off=b.dataset.wmall==='1'?[]:CATS.map(c=>c.id);wmSavePrefs();wmDraw();return}});
+wmEl.addEventListener('change',e=>{const t=e.target;if(t.id==='wmRuin'){wmPrefs().ruin=t.checked;wmSavePrefs();wmLayer()}
+  else if(t.id==='wmHide'){opts.hide=t.checked;save();wmDraw()}else if(t.id==='wmAp'){wmPrefs().approx=t.checked;wmSavePrefs();wmDraw()}});
+{let y0=null;const s=$('#wmSide'),c=$('#wmCard');
+ [s,c].forEach(el=>{el.addEventListener('touchstart',e=>{y0=el.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  el.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>80){if(el===s)wmSheet(false);else wmSelect(null)}},{passive:true})})}
+
 /* --- avvio --- */
 function setGame(g,cat){G=g;GM=GAMES[g];store.set('tracker:game',g);document.body.dataset.game=g;
   tr=mkTr(GM.it);IM=GM.img||{F:[],I:{},C:{},U:{}};MP=GM.map||{F:[],M:{},A:{}};GD=GM.guide||{};AKEYS=Object.keys(MP.A).sort((a,b)=>b.length-a.length);
@@ -730,7 +947,7 @@ function setGame(g,cat){G=g;GM=GAMES[g];store.set('tracker:game',g);document.bod
   document.querySelectorAll('[data-ui]').forEach(el=>{const i=uiIdx(el.dataset.ui);el.classList.toggle('noimg',i==null);if(i!=null)el.src=src(i)});
   if(location.hash!=='#'+HP()+cur)history.replaceState(null,'','#'+HP()+cur);
   sheet(null);render()}
-setGame(G,location.hash.slice(1).replace(/^hk\//,''));
+{const h0=location.hash.slice(1);const g0=h0.startsWith('hk/')?'hollowknight':G;setGame(g0,h0.replace(/^hk\//,''));if(h0.replace(/^hk\//,'')==='mappa')openWM()}
 setSync(SY.token&&SY.gist?'ok':'off');if(SY.token&&SY.gist)syncNow();
 }
 </script>
