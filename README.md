@@ -43,6 +43,10 @@ Checklist interattiva di **Hollow Knight: Silksong**: spunta abilità, Silk Skil
 - Le mappe si aprono a schermo intero: tocca o clicca per ingrandire, poi trascina per spostarti.
 - **Guide passo passo** (`guides.js`) per tutti gli obiettivi della storia, i finali, i wish più articolati e alcune abilità: le voci con guida hanno il tag *Guida*.
 
+## Effetti e descrizioni
+
+Nella scheda di strumenti, abilità, Abilità di Seta, emblemi, potenziamenti e reliquie (Silksong) e di equipaggiamento, magie, amuleti, potenziamenti e reliquie (Hollow Knight) compaiono l'**Effetto** in breve, il **testo del gioco** in corsivo e, per gli amuleti, il costo in tacche; sotto, **Come si ottiene**. L'effetto compare anche nella scheda della mappa. I testi stanno in `descs.js` (226 voci): effetto e descrizione vengono dai riquadri di hollowknight.wiki, che riporta il testo del gioco in inglese, e sono tradotti dalla redazione con i nomi ufficiali italiani.
+
 ## La tua partita (home)
 
 Sotto la testata (titolo e anello della percentuale) c'è la barra delle sezioni: **La tua partita · Inventario · Mappa · Storia · Diario** più due scorciatoie per gioco (Silksong: Adescati, Emblemi; Hollow Knight: Amuleti, Prove). La home (`#partita`, `#hk/partita`) è un cruscotto:

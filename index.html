@@ -419,6 +419,12 @@ body[data-game=hollowknight] .tag.p{border-color:#4d5f74}
  .wmcat{min-height:46px}
 }
 
+.dsc{text-align:left;margin:8px 0 4px}
+.dsc .eff{margin:0 0 8px;font-size:17px;line-height:1.4;color:var(--ink)}
+.dsc .eff b{font-family:Cinzel,serif;font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--gold);margin-right:6px;text-transform:uppercase}
+.dsc .eff span{color:var(--mute)}
+.dsc blockquote{margin:0 0 6px;padding:8px 12px;border-left:2px solid var(--line2);color:var(--mute);font-style:italic;font-size:16px;line-height:1.4}
+.wmcard .dsc .eff{font-size:15px;margin:8px 0 0}
 /* --- navigazione per sezioni e home «La tua partita» --- */
 .gnav{display:flex;justify-content:center;gap:clamp(16px,2.6vw,34px);padding:0 max(5vw,18px);border-bottom:1px solid #2a262e;overflow-x:auto;scrollbar-width:none;margin-top:10px}
 .gnav::-webkit-scrollbar{display:none}
@@ -580,6 +586,7 @@ body[data-view=home] .bar,body[data-view=home] .ctlw,body[data-view=home] .wrap,
 <script src="hk-guides.js"></script>
 <script src="it.js"></script>
 <script src="mapxy.js"></script>
+<script src="descs.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -589,14 +596,14 @@ const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 /* --- giochi --- */
 const GAMES={
   silksong:{title:'Silksong Tracker',sub:'Il diario di viaggio di Hornet attraverso Lungitela',world:'Mappa di Lungitela',search:'Cerca in tutta Lungitela…',
-    data:window.SILKSONG,img:window.SS_IMG,map:window.SS_MAP,guide:window.SS_GUIDE,it:window.SS_IT,key:'silksong-tracker:',steel:true,max:107,
+    data:window.SILKSONG,img:window.SS_IMG,map:window.SS_MAP,guide:window.SS_GUIDE,it:window.SS_IT,desc:window.SS_DESC,key:'silksong-tracker:',steel:true,max:107,
     dlcs:[['','Tutto'],['base','Gioco base'],['sos','Mar degli Afflitti']],dlcTag:{sos:'Mar degli Afflitti'},
     acts:[['','Tutti'],['1','I'],['2','II'],['3','III']],actTag:a=>'Atto '+(['','I','II','III'][a]||a),
     spec:[['masks',4,5],['spools',2,9]],list:['story','wishes','masks','spools','lockets','craftmetal','fleas','travel','maps'],
     WIKI:{reelbugs:'Reelbug',masks:'Mask Shard (Silksong)',spools:'Spool Fragment',lockets:'Memory Locket',craftmetal:'Craftmetal',fleas:'Flea',wishes:'Wishes',story:'Objectives',maps:'Map and Quill (Silksong)',achievements:'Achievements (Silksong)'},
     wikiOf:(c,base)=>c==='travel'?(base==='Silkeater'?'Silkeater':'Fast Travel (Silksong)'):base.replace(/ \(.*\)$/,'').replace(/^Ending: .*/,'Endings (Silksong)')},
   hollowknight:{title:'Hollow Knight Tracker',sub:'Il diario di viaggio del Cavaliere attraverso Nidosacro',world:'Mappa di Nidosacro',search:'Cerca in tutto Nidosacro…',
-    data:window.HOLLOWKNIGHT,img:window.HK_IMG,map:window.HK_MAP,guide:window.HK_GUIDE,it:window.HK_IT,key:'hk-tracker:',steel:false,max:112,
+    data:window.HOLLOWKNIGHT,img:window.HK_IMG,map:window.HK_MAP,guide:window.HK_GUIDE,it:window.HK_IT,desc:window.HK_DESC,key:'hk-tracker:',steel:false,max:112,
     acts:[['','Tutti'],['B','Base'],['G','Grimm'],['D','Godmaster'],['L','Lifeblood']],actTag:a=>({G:'Grimm Troupe',D:'Godmaster',L:'Lifeblood'})[a]||'',
     spec:[['masks',4,4],['vessels',3,3]],list:['story','masks','vessels','grubs','travel','maps','relics','trials'],
     WIKI:{masks:'Mask Shard (Hollow Knight)',vessels:'Vessel Fragment',grubs:'Grub',maps:'Map and Quill',achievements:'Achievements (Hollow Knight)'},
@@ -716,12 +723,15 @@ $('#lbX').onclick=closeMap;$('#lbZ').onclick=()=>zoomMap();
  addEventListener('pointerup',()=>{d=null;v.classList.remove('drag')});
  v.addEventListener('click',e=>{if(moved){moved=false;return}if(e.target.id==='lbI'||!lb.classList.contains('zoom'))zoomMap(e)})}
 
+function descOf(it){const D=GM.desc||{};const b=it.en.split(' · ')[0].replace(/ ×\d+/,'').replace(/ \d+$/,'');return D[b]||D[b.replace(/ \(.*\)$/,'')]||null}
+function descHTML(it,short){const d=descOf(it);if(!d||!(d[0]||d[1]))return'';
+  return `<div class="dsc">${d[1]?`<p class="eff"><b>Effetto</b> ${esc(d[1])}${d[2]?` · <span>${d[2]==='1'?'1 tacca':d[2]+' tacche'}</span>`:''}</p>`:''}${!short&&d[0]?`<blockquote>${esc(d[0])}</blockquote>`:''}</div>`}
 function renderDet(){
   const d=$('#det'),it=sel&&BYID[sel];
   if(!it){const c=CATS.find(x=>x.id===cur);d.innerHTML=`<div class="big">${icon(c.img,160)}</div><h3>${esc(c.name)}</h3>${orn('hbottom','200px')}<p class="empty">Seleziona una voce per leggerne i dettagli. Il rombo in alto a destra la segna come ottenuta.</p>`;if($('#det').classList.contains('open'))sheet(null);return}
   const ok=done.has(it.id),cat=CATS.find(x=>x.id===it.cat);
   d.innerHTML=`<button class="x" id="dx" aria-label="Chiudi">×</button><div class="big${ok?' ok':''}">${icon(it.img,160)}</div><h3>${esc(it.name)}</h3>${it.en!==it.name?`<div class="en">${esc(it.en)}</div>`:''}<div class="grpn">${esc(cat.name)}${it.group?' · '+esc(it.group):''}</div>${orn('hbottom','200px')}
-    ${it.note?`<p class="note">${esc(it.note)}</p>`:''}<div class="tags">${tags(it)}</div>
+    ${descHTML(it)}${it.note?`${descOf(it)?'<h4>Come si ottiene</h4>':''}<p class="note">${esc(it.note)}</p>`:''}<div class="tags">${tags(it)}</div>
     <div class="act"><button class="btn${ok?'':' pri'}" data-t="${it.id}">${ok?'Segna come mancante':'Segna come ottenuto'}</button>${XY[G]&&hasPos(it.id)?`<button class="btn" data-wm="${it.id}">Sulla mappa</button>`:''}</div>${extraHTML(it)}
     <a class="wiki" href="https://hollowknight.wiki/w/${encodeURIComponent(it.wiki.replace(/ /g,'_'))}" target="_blank" rel="noopener">Apri nella wiki ↗</a>`;
 }
@@ -940,7 +950,7 @@ function wmFocus(id){const it=BYID[id];if(!it||!hasPos(id))return;const p=wmPref
 function wmCard(){const c=$('#wmCard'),it=WM.sel&&BYID[WM.sel];if(!it){c.hidden=true;return}const P=posAll()[it.id],ok=done.has(it.id),cat=CATS.find(x=>x.id===it.cat),n=P.pts.length;
   c.className='wmcard'+(ok?' ok':'');c.hidden=false;
   c.innerHTML=`<div class="hd">${icon(it.img,96)}<div><h3>${esc(it.name)}</h3>${it.en!==it.name?`<div class="en">${esc(it.en)}</div>`:''}<div class="grpn">${esc(cat.name)}${it.group?' · '+esc(it.group):''}</div></div><button class="x" id="wmCx" aria-label="Chiudi la scheda">×</button></div>
-    ${it.note?`<p class="note">${esc(it.note)}</p>`:''}<div class="tags">${tags(it)}</div>
+    ${descHTML(it,true)}${it.note?`<p class="note">${esc(it.note)}</p>`:''}<div class="tags">${tags(it)}</div>
     ${P.ap?`<p class="ap">Posizione indicativa: l'oggetto si trova in ${esc(tr(P.area))}. Apri la scheda completa per la mappina precisa.</p>`:''}
     ${n>1?`<div class="nav"><button data-wmp="-1" aria-label="Posizione precedente">‹</button><span>Posizione ${WM.selPt+1} di ${n}</span><button data-wmp="1" aria-label="Posizione successiva">›</button></div>`:''}
     <div class="row2"><button class="btn${ok?'':' pri'}" data-wmt="${it.id}">${ok?'Segna come mancante':'Segna come ottenuto'}</button><button class="btn" data-wmo="${it.id}">Scheda completa</button></div>`}
