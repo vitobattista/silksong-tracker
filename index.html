@@ -855,7 +855,12 @@ function wmInit(){const X=XY[G];if(WM.map&&WM.g===G)return;if(WM.map){WM.map.rem
   const m=L.map('wmMap',{crs:L.CRS.Simple,minZoom:-5,maxZoom:1.5,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:100,zoomControl:false,maxBounds:L.latLngBounds(WM.bounds).pad(.2),maxBoundsViscosity:.7,bounceAtZoomLimits:false,keyboardPanDelta:120});
   m.attributionControl.setPrefix(false);WM.map=m;WM.group=L.layerGroup().addTo(m);
   m.on('zoomend',wmZoomCls);m.on('click',()=>{if($('#wmSide').classList.contains('open')){wmSheet(false);return}wmSelect(null)});
-  m.fitBounds(WM.bounds);m.setMinZoom(m.getBoundsZoom(WM.bounds)-.75)}
+  m.fitBounds(WM.bounds);m.setMinZoom(m.getBoundsZoom(WM.bounds)-.75);wmHome();
+  m.on('moveend',()=>{WM.view=WM.view||{};WM.view[G]=[m.getCenter(),m.getZoom()]})}
+/* vista iniziale: su schermi stretti la mappa riempie l'altezza invece della larghezza */
+function wmHome(anim){const m=WM.map,X=XY[G],el=$('#wmMap'),w=el.clientWidth,h=el.clientHeight;if(!w||!h){m.fitBounds(WM.bounds);return}
+  const zw=Math.log2(w/X.W),zh=Math.log2(h*.8/X.H);const z=w<700?Math.max(zw,zh):Math.min(zw,Math.log2(h/X.H));
+  const c=[-X.H/2,G==='silksong'&&w<700?X.W*.4:X.W/2];anim?m.flyTo(c,z,{duration:.5}):m.setView(c,z,{animate:false})}
 function wmLayer(){const X=XY[G],url=MB+X.L[wmKey()];if((WM.pend||WM.layer)&&(WM.pend||WM.layer)._url===url)return;
   const ld=$('#wmL');ld.hidden=false;ld.textContent='Caricamento della mappa…';
   const ov=L.imageOverlay(url,WM.bounds,{attribution:'Mappa e coordinate dalle mappe di <a href="https://hollowknight.wiki/" target="_blank" rel="noopener">hollowknight.wiki</a> · © Team Cherry',className:'wmimg'});WM.pend=ov;
@@ -908,14 +913,14 @@ async function openWM(focus){if(!XY[G]){toast('Mappa non disponibile per questo 
   wmEl.hidden=false;document.body.style.overflow='hidden';$('#wmT').textContent=GM.world;$('#wmQ').placeholder=G==='silksong'?'Cerca a Lungitela: oggetto, boss, area…':'Cerca a Nidosacro: oggetto, boss, area…';
   if(!location.hash.endsWith('mappa')){history.pushState(null,'','#'+HP()+'mappa');WM.pushed=true}
   try{await loadLeaflet()}catch(e){$('#wmL').hidden=false;$('#wmL').textContent='Impossibile caricare la mappa: controlla la connessione.';return}
-  if(wmEl.hidden)return;wmInit();wmLayer();WM.sel=focus&&hasPos(focus)?focus:null;wmDraw();wmZoomCls();WM.map.invalidateSize();
+  if(wmEl.hidden)return;const fresh=!WM.map||WM.g!==G;wmInit();WM.map.invalidateSize();if(fresh){const v=WM.view&&WM.view[G];v?WM.map.setView(v[0],v[1],{animate:false}):wmHome()}wmLayer();WM.sel=focus&&hasPos(focus)?focus:null;wmDraw();wmZoomCls();WM.map.invalidateSize();
   if(WM.sel)wmFocus(WM.sel);else wmCard();$('#wmX').focus({preventScroll:true})}
 function closeWM(fromHash){if(wmEl.hidden)return;if(!fromHash&&WM.pushed){WM.pushed=false;history.back();return}
   WM.pushed=false;wmEl.hidden=true;document.body.style.overflow='';wmSheet(false);$('#wmRes').hidden=true;
   if(location.hash.endsWith('mappa'))history.replaceState(null,'','#'+HP()+cur);render()}
 window.__tracker={WM,openWM,setGame:g=>setGame(g),go:c=>go(c)};
 $('#bWM').onclick=()=>openWM();$('#wmX').onclick=()=>closeWM();$('#wmF').onclick=()=>wmSheet(!$('#wmSide').classList.contains('open'));
-$('#wmZi').onclick=()=>WM.map&&WM.map.zoomIn();$('#wmZo').onclick=()=>WM.map&&WM.map.zoomOut();$('#wmFit').onclick=()=>WM.map&&WM.map.flyToBounds(WM.bounds,{duration:.5});
+$('#wmZi').onclick=()=>WM.map&&WM.map.zoomIn();$('#wmZo').onclick=()=>WM.map&&WM.map.zoomOut();$('#wmFit').onclick=()=>WM.map&&wmHome(true);
 $('#wmQ').addEventListener('input',wmSearch);$('#wmQ').addEventListener('focus',wmSearch);
 $('#wmQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#wmRes button');if(b)b.click()}else if(e.key==='Escape'){$('#wmQ').value='';$('#wmRes').hidden=true}});
 wmEl.addEventListener('click',e=>{const t=e.target;let b;
