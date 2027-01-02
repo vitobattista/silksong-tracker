@@ -43,6 +43,17 @@ Checklist interattiva di **Hollow Knight: Silksong**: spunta abilità, Silk Skil
 - Le mappe si aprono a schermo intero: tocca o clicca per ingrandire, poi trascina per spostarti.
 - **Guide passo passo** (`guides.js`) per tutti gli obiettivi della storia, i finali, i wish più articolati e alcune abilità: le voci con guida hanno il tag *Guida*.
 
+## La tua partita (home)
+
+Sotto la testata (titolo e anello della percentuale) c'è la barra delle sezioni: **La tua partita · Inventario · Mappa · Storia · Diario** più due scorciatoie per gioco (Silksong: Adescati, Emblemi; Hollow Knight: Amuleti, Prove). La home (`#partita`, `#hk/partita`) è un cruscotto:
+
+- **Completamento** con slot e stato di GitHub (tocca per cambiare slot o accedere);
+- **Hornet / Il Cavaliere**: maschere, seta o vasi dell'anima, ago o aculeo, cuori di seta o tacche, calcolati dalle spunte;
+- **Prossimo passo**: il primo obiettivo della Storia ancora da fare, apre la sua scheda;
+- **Inventario**: tutte le categorie con barra di avanzamento, tocca per riprendere da lì;
+- **Ultime spunte**: le ultime voci segnate (salvate nello slot, quindi sincronizzate);
+- **Apri la mappa** con il numero di voci ancora da trovare.
+
 ## Mappa interattiva
 
 Il pulsante **Mappa** (accanto alla ricerca) apre la mappa completa del gioco, zoomabile e trascinabile anche con le dita, con un segnalino per ogni voce che ha un posto. Indirizzi diretti: `#mappa` (Silksong) e `#hk/mappa` (Hollow Knight).
