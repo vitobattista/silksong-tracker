@@ -867,7 +867,7 @@ function wmLayer(){const X=XY[G],url=MB+X.L[wmKey()];if((WM.pend||WM.layer)&&(WM
   ov.on('load',()=>{if(WM.pend!==ov)return;ld.hidden=true;if(WM.layer)WM.map.removeLayer(WM.layer);WM.layer=ov;WM.pend=null});
   ov.on('error',()=>{if(WM.pend===ov)ld.textContent='Mappa non disponibile: serve la connessione alla wiki.'});
   ov.addTo(WM.map);ov.bringToBack()}
-function wmZoomCls(){if(!WM.map)return;const z=WM.map.getZoom()-WM.map.getBoundsZoom(WM.bounds),c=$('#wmMap');c.classList.toggle('z-lo',z<1);c.classList.toggle('z-md',z>=1&&z<2)}
+function wmZoomCls(){if(!WM.map)return;const k=Math.pow(2,WM.map.getZoom()),c=$('#wmMap');c.classList.toggle('z-lo',k<.2);c.classList.toggle('z-md',k>=.2&&k<.36)}
 const wmVis=it=>{const p=wmPrefs(),P=posAll()[it.id];return P&&!p.off.includes(it.cat)&&(p.approx||!P.ap)&&filt([it]).length>0};
 const wmPin=it=>`<span class="pin${done.has(it.id)?' ok':''}${posAll()[it.id].ap?' ap':''}${WM.sel===it.id?' sel':''}">${it.img!=null?`<img src="${src(it.img,64)}" alt="" decoding="async">`:''}</span>`;
 function wmAdd(it){const P=posAll()[it.id];const ms=P.pts.map((q,i)=>{const mk=L.marker([-q[1],q[0]],{icon:L.divIcon({className:'wmk',html:wmPin(it),iconSize:[0,0]}),keyboard:false,title:it.name,riseOnHover:true,zIndexOffset:WM.sel===it.id?1000:0});
@@ -879,7 +879,7 @@ function wmSelect(id,i=0,fly){const prev=WM.sel;WM.sel=id;WM.selPt=i;
   if(prev&&prev!==id)(WM.markers.get(prev)||[]).forEach(m=>{m.getElement()?.querySelector('.pin')?.classList.remove('sel');m.setZIndexOffset(0)});
   if(id){if(!WM.markers.has(id))wmAdd(BYID[id]);WM.markers.get(id).forEach(m=>{m.getElement()?.querySelector('.pin')?.classList.add('sel');m.setZIndexOffset(1000)})}
   wmCard();if(id&&fly)wmFly(id,i)}
-function wmFly(id,i){const q=posAll()[id].pts[i],m=WM.map;const z=Math.max(m.getZoom(),m.getBoundsZoom(WM.bounds)+2.25);
+function wmFly(id,i){const q=posAll()[id].pts[i],m=WM.map;const z=Math.max(m.getZoom(),-1);
   const card=$('#wmCard'),mob=MOB.matches;let off=[0,0];if(!card.hidden){const r=card.getBoundingClientRect();off=mob?[0,r.height/2]:[r.width/2,0]}
   const c=m.unproject(m.project([-q[1],q[0]],z).add(off),z);m.flyTo(c,z,{duration:.55})}
 function wmFocus(id){const it=BYID[id];if(!it||!hasPos(id))return;const p=wmPrefs();if(p.off.includes(it.cat)){p.off=p.off.filter(c=>c!==it.cat);wmSavePrefs();wmDraw()}
